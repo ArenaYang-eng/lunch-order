@@ -47,10 +47,15 @@ td input[type=checkbox]{width:22px;height:22px}
 .why{background:#fff5e6;border:2px solid #ffc978;color:#96590a;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-weight:700;font-size:.9rem;line-height:1.6}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);background:#49382d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.92rem;line-height:1.5;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:100}
 #toast.show{opacity:1;transform:translateX(-50%)}
+.release{max-width:980px;margin:10px auto;padding:0 12px;font-size:.85rem}.release details{display:inline-block;margin-left:8px;vertical-align:top}.release summary{cursor:pointer;color:var(--green);font-weight:700}.release details[open]{display:block;margin:8px 0}.release li{margin:6px 0;line-height:1.6}.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fund-note{font-size:.85rem;line-height:1.6;color:#806c57}.void{opacity:.6;text-decoration:line-through}.fund-form{border-top:4px solid var(--green)}
+.fund-table{min-width:680px}.fund-table td{white-space:nowrap}.fund-table td:nth-last-child(2){white-space:normal;min-width:140px;max-width:240px;overflow-wrap:anywhere}
+@media(max-width:700px){.home-grid{grid-template-columns:1fr}header h1{font-size:1.35rem}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.menu,.row,.stats{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.row{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr}.ed .d{grid-column:span 2}.sch{grid-template-columns:90px 40px 1fr}}
+@media(max-width:700px){header{flex-wrap:wrap}header>div:first-child{flex:1;min-width:200px}header>div:last-child{width:100%;justify-content:flex-end}header h1{white-space:nowrap}header button,#who{white-space:nowrap}header button{padding:8px 12px}}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 </style></head><body>
-<header><div><h1>工務科訂餐系統</h1><small id="rn"></small></div><div id="who"></div></header>
+<header><div><h1>工務科訂餐系統</h1><small id="rn"></small></div><div style="display:flex;align-items:center;gap:8px"><button onclick="showHome()">首頁</button><div id="who"></div></div></header>
+<div class="release"><span id="app-version">版本 v2026.12.02.3</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入訂餐系統…</h2><p class="muted">正在讀取姓名與供餐設定，請稍候。</p></div></main>
 <script>
@@ -59,7 +64,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button></div><p class="muted">頁面版本：2026-12-02.2</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button></div><p class="muted">頁面版本：2026.12.02.3</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -81,7 +86,7 @@ function remember(kind,key,value){
 }
 function deadline(p,fn){
   return new Promise((ok,no)=>{
-    const tm=setTimeout(()=>no(new Error(fn==='submitOrder'?'等待訂單回應逾時，訂單可能已儲存。請重新載入確認，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),45000);
+    const tm=setTimeout(()=>no(new Error(fn==='submitOrder'||/^fund(Save|Add|Void|Remove|Change)/.test(fn)?'等待寫入回應逾時，資料可能已儲存。請重新整理核對，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),45000);
     Promise.resolve(p).then(v=>{clearTimeout(tm);ok(v)},e=>{clearTimeout(tm);no(e)});
   });
 }
@@ -105,6 +110,7 @@ function call(fn,...a){$('#load').classList.remove('hide');return rpc(fn,a).then
 const quiet=(fn,...a)=>rpc(fn,a);
 
 let ME=stored('localStorage','yd_me'),TOK=stored('sessionStorage','yd_tok'),NAMES=[],ST=null,Q={},KEY='',TAB='orders',AD=null,C=null,AY='',RID='',timer=null,LK='',TT=null,INIT={},PS='hide',PSI=false,DT='',ALOAD=0;
+let FTOK=stored('sessionStorage','yd_fund_tok'),FD=null,FM='',FTAB='dues',FSEQ=0,FEDIT=null,FRECEIPT='',FBUSY=false,FPENDING={};
 
 /* ===== 首頁：今日狀態與使用說明 ===== */
 function homeStatus(){
@@ -119,7 +125,7 @@ function guide(){
   return `<div class="card guide"><h3>📖 使用說明</h3>
   <ol><li>選擇自己的姓名，按「進入訂餐」</li>${L?'<li>若上方有日期按鈕，先選擇要訂哪一天的餐</li>':''}<li>用 ＋／− 選好餐點份數，選擇取餐時間，有需要可填備註</li><li>按「送出訂單」，畫面顯示「已訂餐」就完成了</li><li>截止前想改內容，直接重新送出即可（會覆蓋原訂單），也可以取消</li></ol>
   <h3>⚠️ 提醒事項</h3>
-  <ul><li>⏰ ${cut} 截止，<b>超過時間系統無法下訂、修改或取消</b>，需要補訂請聯絡管理員</li><li>週末與國定休息日不供餐，不開放訂餐</li><li>管理員向餐廳訂餐後，就無法自行修改或取消，請直接聯絡管理員</li><li>每人每個用餐日一筆訂單，送出前請確認金額與取餐時間</li></ul>
+  <ul><li>⏰ ${cut}，<b>超過時間系統無法下訂、修改或取消</b>，需要補訂請聯絡管理員</li><li>週末與國定休息日不供餐，不開放訂餐</li><li>管理員向餐廳訂餐後，就無法自行修改或取消，請直接聯絡管理員</li><li>每人每個用餐日一筆訂單，送出前請確認金額與取餐時間</li></ul>
   ${CFG.vapid&&!GAS?`<details><summary>🔔 想收到手機／電腦的訂餐提醒？</summary><ul><li><b>iPhone／iPad</b>：用 Safari 開啟本頁 → 點分享 →「加入主畫面」→ 之後從主畫面圖示開啟，進入訂餐頁按「開啟提醒」（需 iOS 16.4 以上）</li><li><b>Android／電腦</b>：用 Chrome 或 Edge 進入訂餐頁，按「開啟提醒」並允許通知</li><li>截止當天 ${r} 之後還沒訂餐才會通知；已訂餐就不會打擾你</li></ul></details>`:''}</div>`;
 }
 
@@ -168,22 +174,26 @@ async function pushOff(){
 }
 
 /* ===== 登入 ===== */
-async function start(){
+async function start(forceHome){
   clearInterval(timer);
   if(!PSI){PSI=true;initPush().then(()=>{if(ST)renderPush()}).catch(()=>{})}
-  if(TOK){try{await loadAdmin();return}catch(e){TOK='';remember('sessionStorage','yd_tok',null)}}
+  const role=stored('sessionStorage','yd_role');
+  if(!forceHome&&role==='fund'&&FTOK){try{await loadFund();return}catch(e){FTOK='';remember('sessionStorage','yd_fund_tok',null)}}
+  if(!forceHome&&role!=='home'&&role!=='fund'&&TOK){try{await loadAdmin();return}catch(e){TOK='';remember('sessionStorage','yd_tok',null)}}
   if(!NAMES.length){INIT=await call('getInit');if(!INIT||!Array.isArray(INIT.employees))throw new Error('後端未回傳有效的姓名名單，請確認 Code.gs 與 Index 均已更新並部署新版本');NAMES=INIT.employees}
-  if(ME&&NAMES.includes(ME)) return loadEmp(true);
+  if(!forceHome&&role!=='home'&&role!=='fund'&&ME&&NAMES.includes(ME)) return loadEmp(true);
   $('#who').innerHTML='';
-  $('#app').innerHTML=`${homeStatus()}<div class="card"><h2>請選擇身分</h2><div class="row">
+  $('#app').innerHTML=`${homeStatus()}<div class="card"><h2>請選擇身分</h2><div class="home-grid">
    <div class="card"><label>我是同事（訂餐）</label><select id="ln"><option value="">請選擇你的姓名</option>${NAMES.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
    <div class="acts"><button class="p" onclick="loginEmp()">進入訂餐</button></div></div>
-   <div class="card"><label>我是管理員</label><input id="lp" type="password" placeholder="管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
-   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">預設密碼 1234，登入後請至「設定」修改。</p></div></div></div>${guide()}`;
+   <div class="card"><label>訂餐管理者</label><input id="lp" type="password" placeholder="訂餐管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
+   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">預設密碼 1234，登入後請至「設定」修改。</p></div>
+   <div class="card"><label>共同基金管理者</label><input id="fp" type="password" autocomplete="current-password" placeholder="基金專用密碼" onkeydown="if(event.key==='Enter')loginFund()"><div class="acts"><button class="p" onclick="loginFund()">基金管理登入</button></div><p class="muted">每月提撥應收、收款及基金收支。使用獨立密碼，資料與訂餐分開。</p></div></div></div>${guide()}`;
 }
-function loginEmp(){const n=$('#ln').value;if(!n)return alert('請先選擇姓名');ME=n;DT='';remember('localStorage','yd_me',n);loadEmp(true)}
-async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value);remember('sessionStorage','yd_tok',TOK);await loadAdmin()}
-function logout(){ALOAD++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);boot()}
+function showHome(){ALOAD++;FSEQ++;clearInterval(timer);remember('sessionStorage','yd_role','home');boot(true)}
+function loginEmp(){const n=$('#ln').value;if(!n)return alert('請先選擇姓名');ME=n;DT='';remember('localStorage','yd_me',n);remember('sessionStorage','yd_role','employee');loadEmp(true)}
+async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value);remember('sessionStorage','yd_tok',TOK);remember('sessionStorage','yd_role','lunch');await loadAdmin()}
+function logout(){ALOAD++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');boot(true)}
 
 /* ===== 訂閱端 ===== */
 async function loadEmp(first,saved){
@@ -414,8 +424,117 @@ async function saveC(){
   if(mn(C.settings.remind)>=mn(C.settings.cutoff))return alert('提醒時間必須早於截止時間（'+C.settings.cutoff+'）');
   await call('adminSaveCfg',TOK,C);alert('已儲存');C=null;await loadAdmin(AD.date);
 }
-async function boot(){
-  try{await loadConfig();await start()}catch(e){window.showStartupError(e)}
+/* ===== 共同基金管理端 ===== */
+async function fundWork(work){
+  if(FBUSY)return;FBUSY=true;$('#load').classList.remove('hide');
+  try{await work()}catch(e){alert(e.message||e)}finally{FBUSY=false;$('#load').classList.add('hide')}
+}
+async function loginFund(){
+  return fundWork(async()=>{
+    const token=await quiet('fundLogin',$('#fp').value);FTOK=token;FTAB='dues';FEDIT=null;FRECEIPT='';
+    remember('sessionStorage','yd_fund_tok',token);remember('sessionStorage','yd_role','fund');
+    await loadFund();
+  });
+}
+function fundLogout(){FSEQ++;FTOK='';FD=null;FEDIT=null;FRECEIPT='';FPENDING={};remember('sessionStorage','yd_fund_tok',null);remember('sessionStorage','yd_role','home');boot(true)}
+async function loadFund(month){
+  const seq=++FSEQ;ALOAD++;clearInterval(timer);
+  const d=await quiet('fundData',FTOK,month||FM||'');
+  if(seq!==FSEQ||!FTOK)return;
+  FD=d;FM=d.month;FEDIT=null;FRECEIPT='';renderFund();
+}
+function fundOpenMonth(m){return fundWork(()=>loadFund(m))}
+function fundShift(n){const d=new Date(FM+'-01T12:00:00');d.setMonth(d.getMonth()+n);fundOpenMonth(ymd(d).slice(0,7))}
+function fundTab(tab){FTAB=tab;FEDIT=null;FRECEIPT='';renderFund()}
+function fundApply(d,seq){if(seq!==FSEQ||!FTOK)return;FD=d;FM=d.month;FEDIT=null;FRECEIPT='';renderFund()}
+function fundRequestId(kind,payload){
+  const key=JSON.stringify(payload),old=FPENDING[kind];if(old&&old.key===key)return old.id;
+  const id=globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():'fund_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2)+'_'+Math.random().toString(36).slice(2);
+  FPENDING[kind]={key,id};return id;
+}
+function renderFund(){
+  setRN('共同基金收支');$('#who').innerHTML='基金管理者 <button onclick="fundLogout()">登出</button>';
+  const s=FD.summary;
+  $('#app').innerHTML=`<div class="tabs">${[['dues','每月應收與收款'],['ledger','基金收支'],['settings','基金設定']].map(([k,n])=>`<button class="${FTAB===k?'on':''}" onclick="fundTab('${k}')">${n}</button>`).join('')}</div>
+    <div class="card"><div class="row"><div><label for="fund-month">查看月份</label><input id="fund-month" type="month" min="2000-01" max="2100-12" value="${FM}" onchange="fundOpenMonth(this.value)"></div><div class="acts" style="align-self:end"><button onclick="fundShift(-1)">上個月</button><button onclick="fundShift(1)">下個月</button><button onclick="fundOpenMonth(FM)">重新整理</button></div></div></div>
+    <div class="stats">${[['本月應收',s.due],['本月應收已繳',s.paid],['本月尚未收',s.outstanding],['截至本月底結餘',s.closing]].map(([n,v])=>`<div class="stat"><span>${n}</span><strong>${money(v)}</strong></div>`).join('')}</div>
+    ${FTAB==='dues'?fundDuesHtml():FTAB==='ledger'?fundLedgerHtml():fundSettingsHtml()}`;
+}
+function fundDuesHtml(){
+  const edit=FEDIT,names=[...new Set(FD.employees.concat(edit?[edit.employee]:[]))],receipt=FD.dues.find(d=>d.id===FRECEIPT);
+  const missing=FD.employees.filter(n=>!FD.dues.some(d=>d.employee===n));
+  return `<form class="card fund-form" onsubmit="event.preventDefault();saveFundDue()"><h2>${edit?'修改應收':'登錄每月應收'}</h2>
+    <p class="fund-note">月份：${FM}。請輸入出差費依規定提撥後的應收金額；每人每月一筆，可分次收款。</p>
+    <div class="row"><div><label for="fund-name">同事姓名</label><select id="fund-name" required ${edit?'disabled':''}><option value="">請選擇姓名</option>${names.map(n=>`<option value="${esc(n)}" ${edit&&edit.employee===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div><label for="fund-amount">當月應收金額（元）</label><input id="fund-amount" type="number" min="0" max="999999999.99" step="0.01" required value="${edit?edit.amount:''}"></div></div>
+    <label for="fund-due-memo" style="margin-top:10px">備註（選填）</label><input id="fund-due-memo" maxlength="500" value="${esc(edit?edit.memo:'')}" placeholder="例如：12 月出差費提撥">
+    <div class="acts"><button class="p" type="submit">${edit?'儲存修改':'新增應收'}</button>${edit?'<button type="button" onclick="FEDIT=null;renderFund()">取消編輯</button>':''}</div></form>
+    ${receipt?`<form class="card fund-form" onsubmit="event.preventDefault();saveFundReceipt()"><h2>登錄收款：${esc(receipt.employee)}</h2><p>${receipt.month} 應收 ${money(receipt.amount)}，尚未收 ${money(receipt.outstanding)}</p><div class="row"><div><label for="fund-receipt-date">實際收款日期</label><input id="fund-receipt-date" type="date" value="${FD.today}" required></div><div><label for="fund-receipt-amount">本次實收金額（元）</label><input id="fund-receipt-amount" type="number" min="0.01" step="0.01" max="${receipt.outstanding}" value="${receipt.outstanding}" required></div></div><label for="fund-receipt-memo" style="margin-top:10px">收款備註（選填）</label><input id="fund-receipt-memo" maxlength="500"><div class="acts"><button class="p" type="submit">確認登錄收款</button><button type="button" onclick="FRECEIPT='';renderFund()">取消</button></div></form>`:''}
+    <div class="card"><div class="acts" style="justify-content:space-between"><h3>${FM} 應收明細</h3><button onclick="fundExport('dues')">匯出應收 CSV</button></div><p class="fund-note">「已繳」包含這個月份應收的所有有效收款，即使在其他月份補繳；現金收支依實際收款日期歸月。</p><div class="tw"><table class=fund-table><tr><th>姓名</th><th>應收</th><th>已繳</th><th>未收</th><th>備註</th><th>操作</th></tr>
+    ${FD.dues.map((d,i)=>`<tr><td><b>${esc(d.employee)}</b></td><td>${money(d.amount)}</td><td>${money(d.paid)}</td><td>${money(d.outstanding)}${d.outstanding===0?'<span class="chip g">已結清</span>':''}</td><td>${esc(d.memo)}</td><td><div class="acts" style="margin:0"><button onclick="fundEditDue(${i})">編輯</button><button onclick="fundReceive(${i})" ${d.outstanding<=0?'disabled':''}>收款</button><button class="d" onclick="removeFundDue(${i})">移除</button></div></td></tr>`).join('')||'<tr><td colspan="6">這個月份尚未登錄應收。</td></tr>'}</table></div></div>
+    <div class="card"><h3>本月尚未登錄應收（${missing.length} 人）</h3>${missing.map(n=>`<span class="chip">${esc(n)}</span>`).join('')||'<p class="muted">本月名單皆已登錄。</p>'}<p class="fund-note">沒有出差提撥者可不登錄，或登錄應收 0 元。</p></div>`;
+}
+function fundEditDue(i){FEDIT=FD.dues[i];FRECEIPT='';renderFund();$('#fund-amount').focus()}
+function fundReceive(i){FRECEIPT=FD.dues[i].id;FEDIT=null;renderFund();$('#fund-receipt-amount').focus()}
+async function saveFundDue(){
+  return fundWork(async()=>{
+    const seq=FSEQ,p={id:FEDIT?FEDIT.id:'',revision:FEDIT?FEDIT.revision:'',month:FM,employee:$('#fund-name').value,amount:$('#fund-amount').value,memo:$('#fund-due-memo').value.trim()};
+    p.requestId=fundRequestId('due',p);const d=await quiet('fundSaveDue',FTOK,p);delete FPENDING.due;fundApply(d,seq);
+  });
+}
+async function removeFundDue(i){
+  const d=FD.dues[i];if(!confirm('移除 '+d.employee+' 的 '+d.month+' 應收？有收款歷程的記錄不能移除。'))return;
+  return fundWork(async()=>{const seq=FSEQ,data=await quiet('fundRemoveDue',FTOK,d.id,d.revision);fundApply(data,seq)});
+}
+async function saveFundReceipt(){
+  return fundWork(async()=>{
+    const seq=FSEQ,p={type:'receipt',dueId:FRECEIPT,date:$('#fund-receipt-date').value,amount:$('#fund-receipt-amount').value,memo:$('#fund-receipt-memo').value.trim(),viewMonth:FM};
+    p.requestId=fundRequestId('receipt',p);const d=await quiet('fundAddEntry',FTOK,p);delete FPENDING.receipt;fundApply(d,seq);
+  });
+}
+const fundType=t=>({receipt:'提撥收入',income:'其他收入',expense:'支出'}[t]||t);
+function fundLedgerHtml(){
+  const s=FD.summary,rows=FD.entries.map((e,i)=>({e,i})).sort((a,b)=>b.e.date.localeCompare(a.e.date));
+  return `<div class="card"><h2>${FM} 基金現金收支</h2><p>月初結餘 ${money(s.opening)} ＋ 本月實收收入 ${money(s.income)} − 本月支出 ${money(s.expense)} ＝ 月底結餘 <b>${money(s.closing)}</b></p><p class="fund-note">全部已登錄收支的基金餘額：${money(s.balance)}。應收尚未繳入的金額不會計入基金餘額。</p></div>
+    <form class="card fund-form" onsubmit="event.preventDefault();saveFundEntry()"><h2>登錄其他收入／支出</h2><p class="fund-note">同事提撥繳款請到「每月應收與收款」按收款，才能扣減該同事未收金額。</p><div class="row"><div><label for="fund-entry-type">類型</label><select id="fund-entry-type"><option value="expense">支出</option><option value="income">其他收入</option></select></div><div><label for="fund-entry-date">實際收支日期</label><input id="fund-entry-date" type="date" value="${FD.today}" required></div><div><label for="fund-entry-category">收支項目</label><input id="fund-entry-category" maxlength="60" placeholder="例如：科室活動、用品、捐款" required></div><div><label for="fund-entry-amount">金額（元）</label><input id="fund-entry-amount" type="number" min="0.01" max="999999999.99" step="0.01" required></div></div><label for="fund-entry-memo" style="margin-top:10px">備註（選填）</label><input id="fund-entry-memo" maxlength="500"><div class="acts"><button class="p" type="submit">儲存收支</button></div></form>
+    <div class="card"><div class="acts" style="justify-content:space-between"><h3>收支明細</h3><button onclick="fundExport('ledger')">匯出收支 CSV</button></div><p class="fund-note">誤登時請填原因作廢，再新增正確記錄。作廢會保留原始內容，並重新計算餘額。</p><div class="tw"><table class=fund-table><tr><th>日期／類型</th><th>項目／姓名</th><th>收入</th><th>支出</th><th>備註／狀態</th><th>操作</th></tr>${rows.map(({e,i})=>`<tr><td class="${e.status==='void'?'void':''}">${e.date}<br>${fundType(e.type)}</td><td>${esc(e.category)}${e.employee?'<br>'+esc(e.employee)+'（'+esc(e.dueMonth)+' 應收）':''}</td><td>${e.type!=='expense'?money(e.amount):'—'}</td><td>${e.type==='expense'?money(e.amount):'—'}</td><td>${esc(e.memo)}${e.status==='void'?'<br><b>已作廢：</b>'+esc(e.voidReason):'<br><span class="chip g">有效</span>'}</td><td>${e.status==='active'?`<button class="d" onclick="voidFundEntry(${i})">作廢</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">這個月份尚無收支記錄。</td></tr>'}</table></div></div>`;
+}
+async function saveFundEntry(){
+  return fundWork(async()=>{
+    const seq=FSEQ,p={type:$('#fund-entry-type').value,date:$('#fund-entry-date').value,amount:$('#fund-entry-amount').value,category:$('#fund-entry-category').value.trim(),memo:$('#fund-entry-memo').value.trim()};
+    p.viewMonth=p.date.slice(0,7);
+    p.requestId=fundRequestId('entry',p);const d=await quiet('fundAddEntry',FTOK,p);delete FPENDING.entry;fundApply(d,seq);
+  });
+}
+async function voidFundEntry(i){
+  const e=FD.entries[i],reason=prompt('作廢 '+e.date+' '+fundType(e.type)+' '+money(e.amount)+'\n請填寫原因（將保留原始記錄）：');if(reason==null)return;
+  return fundWork(async()=>{const seq=FSEQ,d=await quiet('fundVoidEntry',FTOK,e.id,reason.trim(),FM);fundApply(d,seq)});
+}
+function fundSettingsHtml(){
+  return `<form class="card" onsubmit="event.preventDefault();saveFundSettings()"><h2>共同基金設定</h2><label for="fund-opening">期初基金餘額（所有帳目開始前，元）</label><input id="fund-opening" type="number" min="0" max="999999999.99" step="0.01" value="${FD.settings.openingBalance}" required><p class="fund-note">請填第一次使用前已累積的基金金額。變更會影響所有月份的結餘，並保留異動紀錄。</p><label for="fund-names">基金同事名單（一行一人）</label><textarea id="fund-names" rows="9" required>${esc(FD.employees.join('\n'))}</textarea><p class="fund-note">首次啟用複製訂餐名單，之後各自維護。移除姓名會保留其歷史應收與收款。</p><div class="acts"><button class="p" type="submit">儲存基金設定</button></div></form>
+    <form class="card" onsubmit="event.preventDefault();changeFundPin()"><h2>變更基金管理密碼</h2><label for="fund-current-pin">目前基金密碼</label><input id="fund-current-pin" type="password" autocomplete="current-password" required><label for="fund-new-pin" style="margin-top:10px">新密碼（6～64 字）</label><input id="fund-new-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><label for="fund-confirm-pin" style="margin-top:10px">再輸入一次新密碼</label><input id="fund-confirm-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><p class="fund-note">變更後所有基金登入狀態會失效，需重新登入。訂餐管理密碼另行維護。</p><div class="acts"><button type="submit">變更密碼並登出基金</button></div></form>`;
+}
+async function saveFundSettings(){
+  return fundWork(async()=>{
+    const p={openingBalance:$('#fund-opening').value,employees:$('#fund-names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),revision:FD.settings.revision};
+    if(Number(p.openingBalance)!==Number(FD.settings.openingBalance)&&!confirm('變更期初餘額會重新計算所有月份結餘，確定儲存？'))return;
+    const seq=FSEQ,d=await quiet('fundSaveSettings',FTOK,p,FM);fundApply(d,seq);
+  });
+}
+async function changeFundPin(){
+  return fundWork(async()=>{
+    if($('#fund-new-pin').value!==$('#fund-confirm-pin').value)throw new Error('兩次輸入的新密碼不同');
+    await quiet('fundChangePin',FTOK,$('#fund-current-pin').value,$('#fund-new-pin').value);alert('基金密碼已變更，請重新登入。');fundLogout();
+  });
+}
+function fundCsvCell(v){const s=String(v??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"'}
+function fundExport(kind){
+  let rows;
+  if(kind==='dues')rows=[['應收月份','姓名','應收金額','已繳金額','未收金額','備註'],...FD.dues.map(d=>[d.month,d.employee,d.amount,d.paid,d.outstanding,d.memo])];
+  else rows=[['日期','類型','項目','姓名','應收月份','收入','支出','備註','狀態','作廢原因'],...FD.entries.map(e=>[e.date,fundType(e.type),e.category,e.employee,e.dueMonth,e.type==='expense'?'':e.amount,e.type==='expense'?e.amount:'',e.memo,e.status==='active'?'有效':'作廢',e.voidReason])];
+  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(fundCsvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='共同基金_'+FM+'_'+(kind==='dues'?'應收':'收支')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function boot(forceHome){
+  try{await loadConfig();await start(forceHome)}catch(e){window.showStartupError(e)}
 }
 boot();
 </script></body></html>
