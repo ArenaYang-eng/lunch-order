@@ -57,7 +57,7 @@ td input[type=checkbox]{width:22px;height:22px}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.02.6</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.02.7</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -66,7 +66,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.02.6</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.02.7</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -152,9 +152,9 @@ function guide(){
   const c=esc(INIT.cutoff||'09:50'),r=esc(INIT.remind||'09:20'),L=INIT.lead||0;
   const cut=L?`要在用餐日的前 ${L} 個供餐日 <b>${c}</b> 前訂好（例如：週五 ${c} 前要訂下週一的餐）`:`每天 <b>${c}</b> 截止`;
   return `<div class="card guide"><h3>📖 使用說明</h3>
-  <ol><li>選擇自己的姓名，按「進入訂餐」</li>${L?'<li>若上方有日期按鈕，先選擇要訂哪一天的餐</li>':''}<li>用 ＋／− 選好餐點份數，選擇取餐時間，有需要可填備註</li><li>按「送出訂單」，畫面顯示「已訂餐」就完成了</li><li>截止前想改內容，直接重新送出即可（會覆蓋原訂單），也可以取消</li></ol>
+  <ol><li>選擇自己的姓名，按「進入訂餐」</li><li>先在「選擇用餐日期」選今天或下一個供餐日</li><li>用 ＋／− 選好餐點份數，有需要可填備註</li><li>按「送出訂單」，畫面顯示「已訂餐」就完成了</li><li>截止前想改內容，直接重新送出即可（會覆蓋原訂單），也可以取消</li></ol>
   <h3>⚠️ 提醒事項</h3>
-  <ul><li>⏰ ${cut}，<b>超過時間系統無法下訂、修改或取消</b>，需要補訂請聯絡管理員</li><li>週末與國定休息日不供餐，不開放訂餐</li><li>管理員向餐廳訂餐後，就無法自行修改或取消，請直接聯絡管理員</li><li>每人每個用餐日一筆訂單，送出前請確認金額與取餐時間</li></ul>
+  <ul><li>⏰ ${cut}，<b>超過時間系統無法下訂、修改或取消</b>，需要補訂請聯絡管理員</li><li>週末與設定的休息日不供餐；預訂日期會自動略過這些日期</li><li>管理員向餐廳訂餐後，就無法自行修改或取消，請直接聯絡管理員</li><li>每人每個用餐日一筆訂單，送出前請確認用餐日期與金額</li></ul>
   ${CFG.vapid&&!GAS?`<details><summary>🔔 想收到手機／電腦的訂餐提醒？</summary><ul><li><b>iPhone／iPad</b>：用 Safari 開啟本頁 → 點分享 →「加入主畫面」→ 之後從主畫面圖示開啟，進入訂餐頁按「開啟提醒」（需 iOS 16.4 以上）</li><li><b>Android／電腦</b>：用 Chrome 或 Edge 進入訂餐頁，按「開啟提醒」並允許通知</li><li>截止當天 ${r} 之後還沒訂餐才會通知；已訂餐就不會打擾你</li></ul></details>`:''}</div>`;
 }
 
@@ -241,7 +241,7 @@ async function loadEmp(first,saved){
   cacheMeta();if(first)pushBind();
   const k=ST.date+ST.rest.id+(ST.order?ST.order.id:''),lk=''+ST.weekday+ST.locked+ST.holiday;
   if(first||KEY!==k){KEY=k;LK=lk;Q={};(ST.order?ST.order.items:[]).forEach(i=>Q[i.name]=i.qty);renderEmp(true)}
-  else if(LK!==lk){LK=lk;renderEmp(true,true)}   /* 截止/開放狀態變了：重畫按鈕，但保留已選的餐點、取餐時間、備註 */
+  else if(LK!==lk){LK=lk;renderEmp(true,true)}   /* 截止/開放狀態變了：重畫按鈕，但保留已選的餐點與備註 */
   else renderEmp(false);
   clearInterval(timer);timer=setInterval(()=>{if(APP_CONTEXT==='order')loadEmp(false).catch(()=>{})},60000);
 }
@@ -252,8 +252,8 @@ const dl=s=>s.date===s.today?'今天':mdw(s.date);
 const when=s=>s.cutoffDate===s.today?(s.date===s.today?s.cutoff:'今天 '+s.cutoff):mdw(s.cutoffDate)+' '+s.cutoff;
 const setRN=n=>{const e=$('#rn');if(e)e.textContent=n?'🍴 '+n:''};
 function dateTabs(){
-  if(!ST.dates||ST.dates.length<2)return'';
-  return `<div class="dtabs">${ST.dates.map(x=>`<button class="${x.date===ST.date?'p':''}" onclick="pickDate('${x.date}')">${x.date===ST.today?'今天 ':''}${mdw(x.date)}${x.ordered?' ✅':x.locked?' 🔒':''}</button>`).join('')}</div>`;
+  if(!ST.dates||!ST.dates.length)return'';
+  return `<div class="card"><h3>選擇用餐日期</h3><div class="dtabs">${ST.dates.map(x=>`<button class="${x.date===ST.date?'p':''}" onclick="pickDate('${x.date}')">${x.date===ST.today?'今天 ':x.date===ymd(new Date(new Date(ST.today+'T12:00:00').getTime()+864e5))?'明天 ':'下一個供餐日 '}${mdw(x.date)}${x.ordered?' ✅':''}${x.locked?'（已截止）':''}</button>`).join('')}</div><p class="muted" style="margin:8px 0 0">目前選擇：${ST.date}（${wd(ST.date)}）｜每個用餐日分開送出訂單。</p></div>`;
 }
 function pickDate(d){DT=d;KEY='';loadEmp(true)}
 function banner(){
@@ -281,12 +281,11 @@ function toast(m){let e=$('#toast');if(!e){e=document.createElement('div');e.id=
 function renderEmp(full,keep){
   $('#who').innerHTML=`👤 ${esc(ME)} <button onclick="logout()">登出</button>`;setRN(ST.rest.name);
   if(!full&&$('#bn')){$('#dt').innerHTML=dateTabs();$('#bn').innerHTML=banner();$('#od').innerHTML=myOrder();notifyMaybe();return}
-  const r=ST.rest,dis=off(),why=reason(),kt=keep?$('#tm').value:'',km=keep?$('#mm').value:'';
+  const r=ST.rest,dis=off(),why=reason(),km=keep?$('#mm').value:'';
   $('#app').innerHTML=`<div id="dt">${dateTabs()}</div><div id="bn">${banner()}</div>
   <div class="card"><h2>${esc(r.name)}</h2><p class="muted" style="margin:0">${esc(r.note||'')}${r.phone?'｜<a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a>':''}</p>
   <p class="muted" style="margin:6px 0 0">用餐日 ${ST.date}（${wd(ST.date)}）｜截止 <b>${when(ST)}</b></p>
-  <div class="row" style="margin-top:10px"><div><label>取餐時間</label><select id="tm">${r.times.map(t=>`<option ${ST.order&&ST.order.time===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
-  <div><label>備註</label><input id="mm" placeholder="例如：不要香菜" value="${esc(ST.order?ST.order.memo:'')}"></div></div></div>
+  <div style="margin-top:10px"><label>備註</label><input id="mm" placeholder="例如：不要香菜" value="${esc(ST.order?ST.order.memo:'')}"></div></div>
   ${pushHtml()}
   ${why?`<div class="why">🚫 ${esc(why)}</div>`:''}
   <div class="menu">${r.menu.map((m,i)=>`<div class="item ${m.tag?'sp':''} ${Q[m.name]?'on':''}" id="it${i}"><div><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}<span class="num">$${m.price}</span></div>
@@ -295,17 +294,17 @@ function renderEmp(full,keep){
   <div class="acts"><button class="p ${dis?'off':''}" id="sb" aria-disabled="${dis}" onclick="sub()">${ST.order?'更新訂單':'送出訂單'}</button>${ST.order&&!dis?'<button class="d" onclick="cancel()">取消我的訂單</button>':''}</div>
   ${why?`<p class="why" style="margin:10px 0 0">🚫 ${esc(why)}</p>`:''}
   <div id="od">${myOrder()}</div>`;
-  if(keep){$('#tm').value=kt;$('#mm').value=km}
+  if(keep)$('#mm').value=km;
   notifyMaybe();
 }
 const total=()=>ST.rest.menu.reduce((s,m)=>s+(Q[m.name]||0)*m.price,0);
 function step(i,d){if(off())return toast(reason());const m=ST.rest.menu[i];Q[m.name]=Math.max(0,Math.min(99,(Q[m.name]||0)+d));$('#q'+i).textContent=Q[m.name];$('#it'+i).classList.toggle('on',Q[m.name]>0);$('#tt').textContent=money(total())}
-function myOrder(){const o=ST.order;return o?`<div class="card" style="margin-top:12px"><h3>你${dl(ST)}的訂單</h3><div class="muted">${o.items.map(i=>`${esc(i.name)} ×${i.qty} <span class="num">$${i.qty*i.price}</span>`).join('<br>')}</div><p style="margin:8px 0 0">總計 <b class="num">${money(o.total)}</b>｜取餐 ${esc(o.time)}</p><p class="muted" style="margin:4px 0 0">狀態：${o.paid?'已收款':o.ordered?'已向餐廳訂餐':'待管理員彙整'}</p></div>`:''}
+function myOrder(){const o=ST.order;return o?`<div class="card" style="margin-top:12px"><h3>你${dl(ST)}的訂單</h3><div class="muted">${o.items.map(i=>`${esc(i.name)} ×${i.qty} <span class="num">$${i.qty*i.price}</span>`).join('<br>')}</div><p style="margin:8px 0 0">總計 <b class="num">${money(o.total)}</b></p><p class="muted" style="margin:4px 0 0">狀態：${o.paid?'已收款':o.ordered?'已向餐廳訂餐':'待管理員彙整'}</p></div>`:''}
 async function sub(){
   if(off())return toast(reason());
   const items=Object.entries(Q).filter(e=>e[1]>0).map(e=>({name:e[0],qty:e[1]}));
   if(!items.length)return alert('請至少選擇一項餐點');
-  const date=ST.date,saved=await call('submitOrder',ME,items,$('#tm').value,$('#mm').value.trim(),date);
+  const date=ST.date,saved=await call('submitOrder',ME,items,'',$('#mm').value.trim(),date);
   if(!saved||!saved.order||saved.date!==date)return alert('無法確認訂單，請重新載入查看，勿連續重送；若仍未顯示請聯絡管理員');
   DT=date;KEY='';await loadEmp(true,saved);alert(date+' 訂單已送出！');
 }
@@ -347,9 +346,9 @@ function aOrders(){
    <div class="acts"><button onclick="copyTxt()">📋 複製給餐廳</button><button onclick="csv()">⬇ 匯出 CSV</button><button onclick="loadAdmin()">🔄 重新整理</button></div></div>
   <div class="stats"><div class="stat"><span>訂單</span><strong>${o.length} 筆</strong></div><div class="stat"><span>總份數</span><strong>${qty} 份</strong></div><div class="stat"><span>總金額</span><strong>${money(amt)}</strong></div><div class="stat"><span>已收款</span><strong>${money(paid)}</strong></div></div>
   <div class="card"><h3>向餐廳訂購彙總</h3>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
-  <div class="card"><h3>訂單明細</h3><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>取餐</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
-  ${o.map(x=>`<tr><td><b>${esc(x.employee)}</b></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td class="num">${money(x.total)}</td><td>${esc(x.time)}</td><td class="muted">${esc(x.memo)}</td>
-  <td><input type="checkbox" ${x.ordered?'checked':''} onchange="flag('${x.id}','ordered',this.checked)"></td><td><input type="checkbox" ${x.paid?'checked':''} onchange="flag('${x.id}','paid',this.checked)"></td><td><button class="d" onclick="delO('${x.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="8" class="muted" style="text-align:center">這天還沒有人訂餐</td></tr>'}</table></div></div>
+  <div class="card"><h3>訂單明細</h3><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
+  ${o.map(x=>`<tr><td><b>${esc(x.employee)}</b></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td class="num">${money(x.total)}</td><td class="muted">${esc(x.memo)}</td>
+  <td><input type="checkbox" ${x.ordered?'checked':''} onchange="flag('${x.id}','ordered',this.checked)"></td><td><input type="checkbox" ${x.paid?'checked':''} onchange="flag('${x.id}','paid',this.checked)"></td><td><button class="d" onclick="delO('${x.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="text-align:center">這天還沒有人訂餐</td></tr>'}</table></div></div>
   <div class="card"><h3>未訂餐（${miss.length} 人）</h3>${miss.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')||'<p class="muted">全員已訂餐 🎉</p>'}</div>`;
 }
 async function setDay(id){if(id===C.defaultRest)delete C.schedule[AD.date];else C.schedule[AD.date]=id;await call('adminSaveCfg',TOK,C);loadAdmin(AD.date)}
@@ -361,8 +360,8 @@ function copyTxt(){
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製'),()=>prompt('請手動複製',t));
 }
 function csv(){
-  const r=[['姓名','餐點','數量','單價','小計','取餐','備註','已訂','已收款']];
-  AD.orders.forEach(o=>o.items.forEach(i=>r.push([o.employee,i.name,i.qty,i.price,i.qty*i.price,o.time,o.memo,o.ordered?'是':'否',o.paid?'是':'否'])));
+  const r=[['姓名','餐點','數量','單價','小計','備註','已訂','已收款']];
+  AD.orders.forEach(o=>o.items.forEach(i=>r.push([o.employee,i.name,i.qty,i.price,i.qty*i.price,o.memo,o.ordered?'是':'否',o.paid?'是':'否'])));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='訂單_'+AD.date+'.csv';a.click();
 }
 function aMenu(){
@@ -370,8 +369,7 @@ function aMenu(){
   return `<div class="card"><div class="row"><div><label>選擇餐廳</label><select onchange="RID=this.value;renderAdmin()">${C.restaurants.map(x=>`<option value="${x.id}" ${x.id===RID?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="acts" style="align-self:end;margin:0"><button onclick="addR()">＋ 新增餐廳</button><button class="d" onclick="delR()">刪除</button></div></div>
   <div class="row" style="margin-top:10px"><div><label>名稱</label><input value="${esc(r.name)}" oninput="rest(RID).name=this.value"></div><div><label>電話</label><input value="${esc(r.phone)}" oninput="rest(RID).phone=this.value"></div></div>
-  <label style="margin-top:10px">營業資訊</label><input value="${esc(r.note)}" oninput="rest(RID).note=this.value">
-  <label style="margin-top:10px">可選取餐時間（逗號分隔）</label><input value="${esc(r.times.join(','))}" oninput="rest(RID).times=this.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)"></div>
+  <label style="margin-top:10px">營業資訊</label><input value="${esc(r.note)}" oninput="rest(RID).note=this.value"></div>
   <div class="card"><h3>菜單品項</h3>${r.menu.map((m,i)=>`<div class="ed"><input value="${esc(m.name)}" placeholder="品名" oninput="rest(RID).menu[${i}].name=this.value"><input type="number" value="${m.price}" oninput="rest(RID).menu[${i}].price=+this.value||0"><input value="${esc(m.tag)}" placeholder="標籤，如：每日特餐" oninput="rest(RID).menu[${i}].tag=this.value"><button class="d" onclick="rest(RID).menu.splice(${i},1);renderAdmin()">刪除</button></div>`).join('')}
   <div class="acts"><button onclick="rest(RID).menu.push({name:'新餐點',price:100,tag:''});renderAdmin()">＋ 新增品項</button><button onclick="$('#mf').click()">📷 圖片／PDF 匯入</button><input id="mf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,application/pdf" hidden onchange="importMenu(this)"></div>
   <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">📋 貼上文字匯入（一行一項：品名 價格）</summary><textarea id="mp" rows="6" placeholder="滷肉便當 80&#10;三杯雞腿飯,110,招牌"></textarea><div class="acts"><button class="p" onclick="pasteMenu()">匯入到上方菜單</button></div></details></div>`;
@@ -403,7 +401,7 @@ async function importMenu(inp){
   const R=rest(RID),[a,u]=mergeMenu(r.items);if(r.phone&&!R.phone)R.phone=r.phone;if(r.note&&!R.note)R.note=r.note;
   renderAdmin();alert(`辨識完成：新增 ${a} 項、更新 ${u} 項價格。\n請逐項檢查品名與價格（辨識可能有誤），確認後按「💾 儲存」。`);
 }
-function addR(){const n=prompt('新餐廳名稱');if(!n)return;const r={id:'r'+Date.now().toString(36),name:n,phone:'',note:'',times:C.restaurants[0].times.slice(),menu:[]};C.restaurants.push(r);RID=r.id;renderAdmin()}
+function addR(){const n=prompt('新餐廳名稱');if(!n)return;const r={id:'r'+Date.now().toString(36),name:n,phone:'',note:'',times:[],menu:[]};C.restaurants.push(r);RID=r.id;renderAdmin()}
 function delR(){if(C.restaurants.length<2)return alert('至少保留一家餐廳');if(!confirm('刪除此餐廳及菜單？'))return;const id=RID;C.restaurants=C.restaurants.filter(r=>r.id!==id);if(C.defaultRest===id)C.defaultRest=C.restaurants[0].id;Object.keys(C.schedule).forEach(d=>{if(C.schedule[d]===id)delete C.schedule[d]});RID=C.restaurants[0].id;renderAdmin()}
 function aSched(){
   const days=[];for(let i=0;days.length<14;i++){const d=new Date(Date.now()+i*864e5),s=ymd(d);if(isWk(s))days.push(s)}
@@ -448,10 +446,10 @@ function bulkAdd(){bulkNames().forEach(n=>{if(!C.employees.some(e=>e.name===n))C
 function aSet(){
   const L=+C.settings.lead||0,cu=esc(C.settings.cutoff);
   return `<div class="card"><h3>訂餐截止與提醒</h3>
-  <label>截止日（相對於用餐日）</label><select onchange="C.settings.lead=+this.value;renderAdmin()">${[[0,'用餐當天截止'],[1,'前一個供餐日截止（可預訂下一個供餐日）'],[2,'前兩個供餐日截止']].map(([v,t])=>`<option value="${v}" ${v===L?'selected':''}>${t}</option>`).join('')}</select>
+  <label>截止日（相對於用餐日）</label><select onchange="C.settings.lead=+this.value;renderAdmin()">${[[0,'用餐當天截止'],[1,'前一個供餐日截止'],[2,'前兩個供餐日截止']].map(([v,t])=>`<option value="${v}" ${v===L?'selected':''}>${t}</option>`).join('')}</select>
   <div class="row" style="margin-top:10px"><div><label>截止時間</label><input type="time" value="${cu}" oninput="C.settings.cutoff=this.value"></div>
   <div><label>提醒時間（推播）</label><input type="time" value="${esc(C.settings.remind||'09:20')}" oninput="C.settings.remind=this.value"></div></div>
-  <p class="muted">${L?`目前：用餐日的前 ${L} 個供餐日 ${cu} 截止，同事可預訂到 ${L} 個供餐日後的餐點（例如週五 ${cu} 前要訂好下週一的餐）；提醒也在截止當天的提醒時間發出。`:'目前：用餐當天截止，同事只能訂當天的餐。'}週末與休息日不算供餐日。</p>
+  <p class="muted">${L?`目前：用餐日的前 ${L} 個供餐日 ${cu} 截止，同事可預訂到 ${L} 個供餐日後的餐點（例如週五 ${cu} 前要訂好下週一的餐）；提醒也在截止當天的提醒時間發出。`:'目前：每個用餐日在當天截止；同事可先選下一個供餐日預訂。'}週末與休息日不算供餐日。</p>
   <div style="margin-top:10px"><label>管理員密碼（留空＝不變）</label><input value="" placeholder="輸入新密碼" oninput="C.settings.pin=this.value"></div>
   <p class="muted">推播提醒由 Cloudflare Worker 每 5 分鐘檢查一次，只通知還沒訂餐的同事；週末與休息日不通知。提醒時間必須早於截止時間。</p></div>`;
 }
