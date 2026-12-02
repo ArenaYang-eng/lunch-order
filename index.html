@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d93c3c">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工務科訂餐">
-<title>工務科訂餐系統</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="工務科庶務">
+<title>工務科庶務系統</title>
 <style>
 :root{--red:#d93c3c;--green:#397d45;--ink:#49382d;--line:#eadfca;--bg:#f7f1e5}
 *{box-sizing:border-box}
@@ -49,22 +49,24 @@ td input[type=checkbox]{width:22px;height:22px}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .release{max-width:980px;margin:10px auto;padding:0 12px;font-size:.85rem}.release details{display:inline-block;margin-left:8px;vertical-align:top}.release summary{cursor:pointer;color:var(--green);font-weight:700}.release details[open]{display:block;margin:8px 0}.release li{margin:6px 0;line-height:1.6}.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fund-note{font-size:.85rem;line-height:1.6;color:#806c57}.void{opacity:.6;text-decoration:line-through}.fund-form{border-top:4px solid var(--green)}
 .fund-table{min-width:680px}.fund-table td{white-space:nowrap}.fund-table td:nth-last-child(2){white-space:normal;min-width:140px;max-width:240px;overflow-wrap:anywhere}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}.module-card{display:flex;flex-direction:column;gap:14px;padding:24px;min-height:250px;border-top:4px solid var(--red)}.module-card.fund{border-top-color:var(--green)}.module-card h2{font-size:1.35rem;margin:0}.module-card p{margin:0;line-height:1.8}.module-card button{margin-top:auto;width:100%}.module-card.fund button{background:var(--green);color:white}.portal-intro{margin:28px 0 12px}.portal-intro h2{font-size:1.5rem}.module-icon{font-size:2rem}.subsystem-guide summary{cursor:pointer;font-weight:700;color:var(--green)}.subsystem-guide li{line-height:1.8;margin:6px 0}
+@media(max-width:700px){.portal-grid{grid-template-columns:1fr}.module-card{min-height:220px}.portal-intro{margin-top:18px}}
 @media(max-width:700px){.home-grid{grid-template-columns:1fr}header h1{font-size:1.35rem}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.menu,.row,.stats{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.row{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr}.ed .d{grid-column:span 2}.sch{grid-template-columns:90px 40px 1fr}}
 @media(max-width:700px){header{flex-wrap:wrap}header>div:first-child{flex:1;min-width:200px}header>div:last-child{width:100%;justify-content:flex-end}header h1{white-space:nowrap}header button,#who{white-space:nowrap}header button{padding:8px 12px}}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 </style></head><body>
-<header><div><h1>工務科訂餐系統</h1><small id="rn"></small></div><div style="display:flex;align-items:center;gap:8px"><button onclick="showHome()">首頁</button><div id="who"></div></div></header>
-<div class="release"><span id="app-version">版本 v2026.12.02.3</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.02.4</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
-<main class="wrap" id="app"><div class="card"><h2>正在載入訂餐系統…</h2><p class="muted">正在讀取姓名與供餐設定，請稍候。</p></div></main>
+<main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
 // 獨立放在主程式之前，主程式發生執行錯誤或貼上不完整時仍能顯示原因。
 window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button></div><p class="muted">頁面版本：2026.12.02.3</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.02.4</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -111,6 +113,32 @@ const quiet=(fn,...a)=>rpc(fn,a);
 
 let ME=stored('localStorage','yd_me'),TOK=stored('sessionStorage','yd_tok'),NAMES=[],ST=null,Q={},KEY='',TAB='orders',AD=null,C=null,AY='',RID='',timer=null,LK='',TT=null,INIT={},PS='hide',PSI=false,DT='',ALOAD=0;
 let FTOK=stored('sessionStorage','yd_fund_tok'),FD=null,FM='',FTAB='dues',FSEQ=0,FEDIT=null,FRECEIPT='',FBUSY=false,FPENDING={};
+let APP_CONTEXT='home',ROUTESEQ=0,ESEQ=0;
+function setContext(system){
+  APP_CONTEXT=system;
+  const titles={home:'工務科庶務系統',order:'點餐系統',fund:'共同基金系統'};
+  $('#page-title').textContent=titles[system];document.title=system==='home'?titles.home:titles[system]+'｜工務科庶務系統';
+  $('#release-panel').classList[system==='home'?'remove':'add']('hide');
+  $('#home-nav').classList[system==='home'?'add':'remove']('hide');
+  $('#subsystem-home').classList[system==='home'?'add':'remove']('hide');
+  $('#subsystem-home').textContent=system==='fund'?'基金首頁':'點餐首頁';
+}
+function routeFor(hash){const h=String(hash||'').replace(/^#/,'');return h==='order'?'order':h==='fund'?'fund':'home'}
+function routeFromHash(){return routeFor(typeof location==='undefined'?'':location.hash)}
+function openSystem(system,forceLogin){
+  if(GAS&&google.script.history&&typeof google.script.history.push==='function'){
+    if(system!==APP_CONTEXT)google.script.history.push({system},null,system==='home'?'':system);
+  }else if(typeof history!=='undefined'&&typeof location!=='undefined'){
+    const url=location.pathname+location.search+(system==='home'?'':'#'+system);
+    if(location.pathname+location.search+location.hash!==url)history.pushState(null,'',url);
+  }
+  return boot(!!forceLogin,system);
+}
+function showSubsystemHome(){return openSystem(APP_CONTEXT,true)}
+function renderPortal(){
+  setContext('home');$('#who').innerHTML='';$('#rn').textContent='科室日常事務服務入口';
+  $('#app').innerHTML='<div class="portal-intro"><h2>選擇功能</h2><p class="muted">請選擇要使用的系統。</p></div><div class="portal-grid"><section class="card module-card"><div class="module-icon" aria-hidden="true">🍱</div><h2>點餐系統</h2><p class="muted">同事線上點餐、查看訂單，管理者彙整餐點及收款。</p><button class="p" onclick="openSystem(\'order\')">進入點餐系統</button></section><section class="card module-card fund"><div class="module-icon" aria-hidden="true">💰</div><h2>共同基金系統</h2><p class="muted">管理每月提撥應收、實際收款、基金收入及支出。</p><button onclick="openSystem(\'fund\')">進入共同基金系統</button></section></div>';
+}
 
 /* ===== 首頁：今日狀態與使用說明 ===== */
 function homeStatus(){
@@ -174,37 +202,47 @@ async function pushOff(){
 }
 
 /* ===== 登入 ===== */
-async function start(forceHome){
+async function startOrder(forceLogin,routeSeq){
   clearInterval(timer);
-  if(!PSI){PSI=true;initPush().then(()=>{if(ST)renderPush()}).catch(()=>{})}
+  setContext('order');
+  if(!PSI){PSI=true;initPush().then(()=>{if(ST&&APP_CONTEXT==='order')renderPush()}).catch(()=>{})}
   const role=stored('sessionStorage','yd_role');
-  if(!forceHome&&role==='fund'&&FTOK){try{await loadFund();return}catch(e){FTOK='';remember('sessionStorage','yd_fund_tok',null)}}
-  if(!forceHome&&role!=='home'&&role!=='fund'&&TOK){try{await loadAdmin();return}catch(e){TOK='';remember('sessionStorage','yd_tok',null)}}
-  if(!NAMES.length){INIT=await call('getInit');if(!INIT||!Array.isArray(INIT.employees))throw new Error('後端未回傳有效的姓名名單，請確認 Code.gs 與 Index 均已更新並部署新版本');NAMES=INIT.employees}
-  if(!forceHome&&role!=='home'&&role!=='fund'&&ME&&NAMES.includes(ME)) return loadEmp(true);
+  if(!forceLogin&&role==='lunch'&&TOK){try{await loadAdmin();return}catch(e){if(routeSeq!==ROUTESEQ)return;TOK='';remember('sessionStorage','yd_tok',null)}}
+  const init=await quiet('getInit');if(routeSeq!==ROUTESEQ)return;
+  if(!init||!Array.isArray(init.employees))throw new Error('後端未回傳有效的姓名名單，請確認 Code.gs 與 Index 均已更新並部署新版本');
+  INIT=init;NAMES=INIT.employees;
+  if(!forceLogin&&role==='employee'&&ME&&NAMES.includes(ME)) return loadEmp(true);
   $('#who').innerHTML='';
-  $('#app').innerHTML=`${homeStatus()}<div class="card"><h2>請選擇身分</h2><div class="home-grid">
+  $('#app').innerHTML=`${homeStatus()}<div class="card"><h2>點餐系統登入</h2><div class="row">
    <div class="card"><label>我是同事（訂餐）</label><select id="ln"><option value="">請選擇你的姓名</option>${NAMES.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
    <div class="acts"><button class="p" onclick="loginEmp()">進入訂餐</button></div></div>
    <div class="card"><label>訂餐管理者</label><input id="lp" type="password" placeholder="訂餐管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
-   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">預設密碼 1234，登入後請至「設定」修改。</p></div>
-   <div class="card"><label>共同基金管理者</label><input id="fp" type="password" autocomplete="current-password" placeholder="基金專用密碼" onkeydown="if(event.key==='Enter')loginFund()"><div class="acts"><button class="p" onclick="loginFund()">基金管理登入</button></div><p class="muted">每月提撥應收、收款及基金收支。使用獨立密碼，資料與訂餐分開。</p></div></div></div>${guide()}`;
+   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">預設密碼 1234，登入後請至「設定」修改。</p></div></div></div>${guide()}`;
 }
-function showHome(){ALOAD++;FSEQ++;clearInterval(timer);remember('sessionStorage','yd_role','home');boot(true)}
+function showHome(){return openSystem('home')}
+function fundGuide(){return '<div class="card subsystem-guide"><details><summary>共同基金使用說明</summary><ol><li>由基金管理者以專用密碼登入。</li><li>選擇月份與同事姓名，登錄提撥後的當月應收金額。</li><li>收到款項後登錄實際日期與金額，可分次收款或跨月補繳。</li><li>在基金收支登錄其他收入及支出，查看各月結餘。</li><li>誤登收支可填原因作廢，保留原始記錄；應收與收支可匯出 CSV。</li></ol></details></div>'}
+async function startFund(forceLogin,routeSeq){
+  setContext('fund');$('#rn').textContent='每月提撥與科室共同基金';
+  if(!forceLogin&&FTOK){try{await loadFund();return}catch(e){if(routeSeq!==ROUTESEQ)return;FTOK='';remember('sessionStorage','yd_fund_tok',null)}}
+  $('#who').innerHTML='';
+  $('#app').innerHTML='<div class="card"><h2>共同基金管理登入</h2><p class="muted">請使用基金管理者的專用密碼登入。</p><label for="fp">基金專用密碼</label><input id="fp" type="password" autocomplete="current-password" placeholder="基金專用密碼" onkeydown="if(event.key===\'Enter\')loginFund()"><div class="acts"><button class="p" onclick="loginFund()">基金管理登入</button></div></div>'+fundGuide();
+}
 function loginEmp(){const n=$('#ln').value;if(!n)return alert('請先選擇姓名');ME=n;DT='';remember('localStorage','yd_me',n);remember('sessionStorage','yd_role','employee');loadEmp(true)}
 async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value);remember('sessionStorage','yd_tok',TOK);remember('sessionStorage','yd_role','lunch');await loadAdmin()}
-function logout(){ALOAD++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');boot(true)}
+function logout(){ALOAD++;ESEQ++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');openSystem('order',true)}
 
 /* ===== 訂閱端 ===== */
 async function loadEmp(first,saved){
-  ST=saved||(first?await call('empState',ME,DT).catch(()=>{logout()}):await quiet('empState',ME,DT));
+  if(first)setContext('order');
+  const seq=++ESEQ,state=saved||(first?await call('empState',ME,DT).catch(()=>{logout()}):await quiet('empState',ME,DT));
+  if(seq!==ESEQ||APP_CONTEXT!=='order')return;ST=state;
   if(!ST) return;
   cacheMeta();if(first)pushBind();
   const k=ST.date+ST.rest.id+(ST.order?ST.order.id:''),lk=''+ST.weekday+ST.locked+ST.holiday;
   if(first||KEY!==k){KEY=k;LK=lk;Q={};(ST.order?ST.order.items:[]).forEach(i=>Q[i.name]=i.qty);renderEmp(true)}
   else if(LK!==lk){LK=lk;renderEmp(true,true)}   /* 截止/開放狀態變了：重畫按鈕，但保留已選的餐點、取餐時間、備註 */
   else renderEmp(false);
-  clearInterval(timer);timer=setInterval(()=>loadEmp(false).catch(()=>{}),60000);
+  clearInterval(timer);timer=setInterval(()=>{if(APP_CONTEXT==='order')loadEmp(false).catch(()=>{})},60000);
 }
 const remain=()=>ST.remain;
 /* 日期與截止時間的顯示：用餐日 s.date、截止日 s.cutoffDate（lead≥1 時截止日在用餐日之前） */
@@ -274,13 +312,14 @@ async function cancel(){if(!confirm('確定取消'+dl(ST)+'的訂單？'))return
 
 /* ===== 管理端 ===== */
 async function loadAdmin(date){
+  setContext('order');
   const seq=++ALOAD;clearInterval(timer);
   const data=await call('adminData',TOK,date||(AD&&AD.date));if(seq!==ALOAD)return;
   AD=data;C=C||AD.cfg;if(!date||!C)C=AD.cfg;RID=RID||C.restaurants[0].id;renderAdmin();
   timer=setInterval(refreshAdmin,30000);
 }
 async function refreshAdmin(){
-  if(TAB!=='orders'||!TOK||!AD)return;
+  if(APP_CONTEXT!=='order'||TAB!=='orders'||!TOK||!AD)return;
   const seq=++ALOAD,date=AD.date;
   try{const d=await quiet('adminData',TOK,date);if(seq!==ALOAD||!TOK||!AD||AD.date!==date||TAB!=='orders')return;AD=d;renderAdmin()}
   catch(e){if(seq!==ALOAD||TAB!=='orders')return;const el=$('#admin-sync');if(el)el.textContent='更新失敗，以下為上次載入資料：'+(e.message||e)+'。請按重新整理。'}
@@ -436,8 +475,9 @@ async function loginFund(){
     await loadFund();
   });
 }
-function fundLogout(){FSEQ++;FTOK='';FD=null;FEDIT=null;FRECEIPT='';FPENDING={};remember('sessionStorage','yd_fund_tok',null);remember('sessionStorage','yd_role','home');boot(true)}
+function fundLogout(){FSEQ++;FTOK='';FD=null;FEDIT=null;FRECEIPT='';FPENDING={};remember('sessionStorage','yd_fund_tok',null);remember('sessionStorage','yd_role','home');openSystem('fund',true)}
 async function loadFund(month){
+  setContext('fund');
   const seq=++FSEQ;ALOAD++;clearInterval(timer);
   const d=await quiet('fundData',FTOK,month||FM||'');
   if(seq!==FSEQ||!FTOK)return;
@@ -458,7 +498,7 @@ function renderFund(){
   $('#app').innerHTML=`<div class="tabs">${[['dues','每月應收與收款'],['ledger','基金收支'],['settings','基金設定']].map(([k,n])=>`<button class="${FTAB===k?'on':''}" onclick="fundTab('${k}')">${n}</button>`).join('')}</div>
     <div class="card"><div class="row"><div><label for="fund-month">查看月份</label><input id="fund-month" type="month" min="2000-01" max="2100-12" value="${FM}" onchange="fundOpenMonth(this.value)"></div><div class="acts" style="align-self:end"><button onclick="fundShift(-1)">上個月</button><button onclick="fundShift(1)">下個月</button><button onclick="fundOpenMonth(FM)">重新整理</button></div></div></div>
     <div class="stats">${[['本月應收',s.due],['本月應收已繳',s.paid],['本月尚未收',s.outstanding],['截至本月底結餘',s.closing]].map(([n,v])=>`<div class="stat"><span>${n}</span><strong>${money(v)}</strong></div>`).join('')}</div>
-    ${FTAB==='dues'?fundDuesHtml():FTAB==='ledger'?fundLedgerHtml():fundSettingsHtml()}`;
+    ${FTAB==='dues'?fundDuesHtml():FTAB==='ledger'?fundLedgerHtml():fundSettingsHtml()}${fundGuide()}`;
 }
 function fundDuesHtml(){
   const edit=FEDIT,names=[...new Set(FD.employees.concat(edit?[edit.employee]:[]))],receipt=FD.dues.find(d=>d.id===FRECEIPT);
@@ -533,8 +573,21 @@ function fundExport(kind){
   else rows=[['日期','類型','項目','姓名','應收月份','收入','支出','備註','狀態','作廢原因'],...FD.entries.map(e=>[e.date,fundType(e.type),e.category,e.employee,e.dueMonth,e.type==='expense'?'':e.amount,e.type==='expense'?e.amount:'',e.memo,e.status==='active'?'有效':'作廢',e.voidReason])];
   const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(fundCsvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='共同基金_'+FM+'_'+(kind==='dues'?'應收':'收支')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-async function boot(forceHome){
-  try{await loadConfig();await start(forceHome)}catch(e){window.showStartupError(e)}
+async function boot(forceLogin,system){
+  const route=system||routeFromHash(),seq=++ROUTESEQ;ALOAD++;FSEQ++;ESEQ++;clearInterval(timer);setContext(route);
+  if(route==='home'){renderPortal();return}
+  $('#who').innerHTML='';$('#app').innerHTML='<div class="card"><h2>正在載入子系統…</h2></div>';
+  try{await loadConfig();if(seq!==ROUTESEQ)return;if(route==='order')await startOrder(forceLogin,seq);else await startFund(forceLogin,seq)}
+  catch(e){if(seq===ROUTESEQ)window.showStartupError(e)}
 }
-boot();
+window.addEventListener('hashchange',()=>boot());
+function initialize(){
+  boot();
+  if(GAS&&google.script.history&&google.script.url){
+    google.script.history.setChangeHandler(e=>boot(false,routeFor(e.location&&e.location.hash)));
+    const seq=ROUTESEQ;
+    google.script.url.getLocation(loc=>{const route=routeFor(loc.hash);if(seq===ROUTESEQ&&route!==APP_CONTEXT)boot(false,route)});
+  }
+}
+initialize();
 </script></body></html>

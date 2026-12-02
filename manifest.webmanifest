@@ -1,2 +1,2 @@
-{"name":"工務科訂餐系統","short_name":"工務科訂餐","start_url":"./","scope":"./","display":"standalone","background_color":"#fff8ee","theme_color":"#d93c3c","lang":"zh-Hant",
+{"name":"工務科庶務系統","short_name":"工務科庶務","start_url":"./","scope":"./","display":"standalone","background_color":"#fff8ee","theme_color":"#d93c3c","lang":"zh-Hant",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
