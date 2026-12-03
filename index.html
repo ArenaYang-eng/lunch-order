@@ -45,6 +45,7 @@ td input[type=checkbox]{width:22px;height:22px}
 .dtabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.dtabs button{flex:1;min-width:130px}
 .restaurant-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.restaurant-contact p{margin:0;line-height:1.7}.call-restaurant{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--green);color:#fff;text-decoration:none;font-weight:700}
 .fund-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fund-person{border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.fund-person h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.fund-person dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.fund-person dt{font-size:.82rem;color:var(--green)}.fund-person dd{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere}.fund-person details{font-size:.9rem;line-height:1.8}.fund-person summary{cursor:pointer;color:var(--green)}.fund-person p{margin:5px 0}.public-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.public-stats .stat{min-width:0}.public-stats strong{font-size:clamp(1rem,4vw,1.5rem);overflow-wrap:anywhere}.fund-public-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.fund-person .acts button{min-height:44px}.fund-period-note{line-height:1.8;margin:8px 0}.fund-search{margin-top:12px}.fund-public-error{border-left:4px solid var(--red)}
+.admin-help{padding:12px 16px;border-left:4px solid var(--green)}.admin-help>summary{cursor:pointer;font-weight:700;color:var(--green);line-height:1.7;min-height:24px}.admin-help[open]>summary{margin-bottom:12px}.admin-help-content{line-height:1.9;font-size:.94rem;overflow-wrap:anywhere}.admin-help-content h4{margin:14px 0 6px;color:var(--green)}.admin-help-content p{margin:6px 0}.admin-help-content ol,.admin-help-content ul{padding-left:1.5em;margin:6px 0}.admin-help-content li{margin:7px 0}.admin-help-save{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.admin-help-example{white-space:pre-wrap}
 @media(max-width:700px){.fund-people{grid-template-columns:1fr}.fund-person{padding:14px}.public-stats .stat{padding:10px}.public-stats .stat span{font-size:.78rem}}
 .qty button.off,button.off{opacity:.45;cursor:not-allowed}
 .why{background:#fff5e6;border:2px solid #ffc978;color:#96590a;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-weight:700;font-size:.9rem;line-height:1.6}
@@ -60,7 +61,7 @@ td input[type=checkbox]{width:22px;height:22px}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.03.9</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.03.10</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -69,7 +70,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.03.9</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.03.10</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -114,6 +115,160 @@ function rpc(fn,a){
 }
 function call(fn,...a){$('#load').classList.remove('hide');return rpc(fn,a).then(r=>{$('#load').classList.add('hide');return r}).catch(e=>{$('#load').classList.add('hide');alert(e.message||e);throw e})}
 const quiet=(fn,...a)=>rpc(fn,a);
+
+/* 管理交接說明：各頁預設收合，展開狀態僅保留在目前頁面工作階段。 */
+const ADMIN_HELP_OPEN=Object.create(null);
+const ADMIN_HELP={
+  lunch:{
+    orders:{title:'訂單管理',intro:'每天電話訂餐、確認份數及收款都在此頁完成。先確認用餐日，再依彙總向餐廳下訂。',
+      save:'本頁更換當日餐廳、勾選「已訂／已收」及刪除訂單會直接寫入，不需再按儲存；資料每 30 秒更新。',
+      steps:[
+        '先選「訂單日期」，或點日期旁的「幾筆」按鈕。日期指實際用餐日；今天預訂明天時，請切到明天查看。',
+        '確認當日餐廳、用餐日、截止狀態及訂單筆數。「未訂餐」名單可協助確認是否有同事漏訂。',
+        '截止後核對「向餐廳訂購彙總」的各餐點份數、總份數及總金額，點「撥打餐廳」或依電話自行撥號向餐廳訂購。',
+        '餐廳確認收單後，在對應同事的訂單勾「已訂」。這代表已向餐廳下訂，該同事之後不能自行修改或取消；按鈕本身不會替你向餐廳送單。',
+        '實際收到餐費後再勾「已收」。上方已收款金額會同步更新；這與是否已向餐廳下訂是兩件事。',
+        '誤勾可取消勾選；確定要移除一筆訂單時才按「刪除」並確認，刪除後再核對日期、彙總及筆數。',
+        '換管理者時，交接尚未向餐廳訂購的日期、未收款對象與已協調的特殊備註，接任者先按重新整理核對。'
+      ],notes:[
+        '找不到訂單時先切換用餐日期，不要只看今天；明天的訂單不會列入今天。',
+        '同事下單後盡量不要臨時更換餐廳或菜單；如需更換，先聯絡同事並核對既有訂單，既有訂單不會自動轉成另一家餐廳的品項。',
+        '取消「已訂」不會解除截止時間限制。本頁沒有代同事補訂或編輯餐點的按鈕，截止後變更需另與同事及餐廳協調。',
+        '若更新失敗，畫面可能仍是上次資料，請先重新整理核對，再進行下一筆操作。'
+      ]},
+    menu:{title:'餐廳與菜單',intro:'維護餐廳電話、營業資訊及餐點價格；電話會用於管理頁的撥號按鈕。',
+      save:'本頁所有新增、修改、匯入及刪除，最後都要按底部「儲存」才生效。只看到匯入完成，還不代表菜單已儲存。',
+      steps:[
+        '先在「選擇餐廳」選對餐廳；需要增加店家時按「新增餐廳」，輸入名稱。',
+        '填寫名稱、電話與營業資訊。電話請填可實際撥打的號碼，營業資訊可放地址、營業時間或訂購備註。',
+        '在「菜單品項」修改品名、價格及選填標籤。按「新增品項」增加餐點，不販售的品項可按該列刪除。',
+        '有菜單圖片或 PDF 時，按「圖片／PDF 匯入」選檔。辨識後逐項檢查品名、大小份、價格及是否重複，修正後再儲存。',
+        '辨識失敗可展開「貼上文字匯入」，一行放一項餐點與價格；按匯入後仍要檢查，再按底部儲存。',
+        '匯入以品名比對：相同品名會更新價格，新品名會新增；匯入不會自動移除原有菜單。',
+        '完成後按「儲存」，看到成功訊息，再回訂單管理或同事頁確認。接任時先核對店家電話與最新價格。'
+      ],example:'文字匯入範例：\n滷肉便當 80\n三杯雞腿飯,110,招牌',notes:[
+        '同名但不同大小或口味的品項，請在品名寫清楚，例如「排骨便當（大）」，避免匯入時被視為同一品項。',
+        '菜單改價不會回算已送出的訂單；已成立訂單依原本儲存的餐點與金額核對。',
+        '刪除餐廳也會移除它的菜單與對應排程；至少須保留一家餐廳，儲存前請先核對用途。'
+      ]},
+    sched:{title:'每日排程',intro:'安排各用餐日要使用的餐廳，讓同事依所選用餐日看到正確菜單。',
+      save:'改預設餐廳或每日排程後，按底部「儲存」才生效。',
+      steps:[
+        '先選「預設餐廳」。沒有另外指定餐廳的日期，會使用這家餐廳。',
+        '在「未來 14 個平日」找到要安排的用餐日期，再選該日餐廳。日期是用餐日，不是同事填單的日期。',
+        '例如今天先訂明天，應先把明天的餐廳排好；同事切到明天才會看到該家的菜單。',
+        '某天要恢復使用預設餐廳，將該日下拉選單改成「（使用預設）」，之後會跟隨預設餐廳。',
+        '休息日請另外到「休息日」設定；排了餐廳不會讓週末或休息日開放供餐。',
+        '按底部「儲存」，再到訂單管理切換對應日期，確認顯示餐廳正確。',
+        '交接時核對未來已排定的店家、店休及臨時更換事項，避免接任者再次更動同一日期。'
+      ],notes:[
+        '畫面僅列未來 14 個平日；超出已指定範圍的日期會依預設餐廳處理。',
+        '訂單管理頁可臨時更換當日餐廳，該操作直接儲存；此處的排程修改則需按底部儲存。',
+        '已有同事下單後變更餐廳，既有訂單不會自動改餐；請先聯絡同事並核對。'
+      ]},
+    hol:{title:'休息日',intro:'設定國定假日、科室活動或其他不供餐日；預訂日期與提前截止的計算都會略過這些日期。',
+      save:'加入、移除或清除過期日期後，仍要按底部「儲存」。',
+      steps:[
+        '單日休息：選「日期（起）」，「到」留空，填名稱後按「加入」。',
+        '連續休息：填起日與迄日，再按加入；系統會加入範圍內的平日，週六、日原本不供餐，不需重複設定。',
+        '多個不連續日期可在「批次貼上」每行輸入一個日期及名稱，再按該區的加入。',
+        '檢查「已設定的休息日」清單，確認日期、名稱及天數；相同日期再次加入會更新名稱。',
+        '要恢復某天供餐，按該日「移除」。清除已過期日期只會清理過去的休息日設定。',
+        '按底部「儲存」，再用同事頁或訂單管理核對該日狀態，確認下一個供餐日是否符合預期。',
+        '交接時確認近期連假已輸入，並說明是否有臨時停餐日。'
+      ],example:'批次範例：\n2027-02-08 春節\n2027-02-09 春節',notes:[
+        '休息日不是刪除訂單的工具；若已有人訂餐才決定停餐，請另通知並核對既有訂單。',
+        '前一個供餐日截止模式會略過休息日，設定連假後請一起核對截止日期。',
+        '目前提醒採裝置推播，不是 Email；非供餐日不發出當日訂餐提醒。'
+      ]},
+    staff:{title:'員工名單',intro:'維護點餐姓名選單與未訂餐名單。姓名也是訂單及提醒用來辨識同事的依據。',
+      save:'新增、改名、移除或批次取代後，都要按底部「儲存」。',
+      steps:[
+        '少量新增時按「新增員工」，在空白列輸入同事完整姓名。',
+        '多人新增可用「批次貼上名單」，一行一個姓名，按「加入名單」；已存在的姓名會略過。',
+        '只有確定要重新建立整份點餐名單時，才使用「以此取代整份名單」，並核對確認視窗及人數。',
+        '人員離開時可按該列「移除」。這會改變之後的登入選單及未訂餐名單，不會替你清除過往訂單。',
+        '姓名旁的提醒狀態顯示有多少裝置已開啟推播；沒有開啟時，需由該同事在自己的裝置上操作。',
+        '按底部「儲存」，回到點餐登入頁核對姓名選單，再確認未訂餐名單。',
+        '交接時核對同事名單、最近異動及裝置提醒情形。共同基金名單須由基金管理者另外維護。'
+      ],notes:[
+        '請避免同名重複或姓名前後有多餘空白。已有訂單時直接改姓名，舊訂單不會自動更名，應先核對歷史資料。',
+        '「取代整份名單」與「加入名單」不同；取代會移除未出現在貼上內容中的同事。',
+        '目前不以 Email 發送提醒；不需要蒐集同事 Email。訂餐與基金名單在基金首次啟用後各自維護。'
+      ]},
+    set:{title:'設定',intro:'調整訂餐截止規則、推播提醒時間與點餐管理密碼。截止時間以這裡的設定為準。',
+      save:'全部設定調整完後，按底部「儲存」。點餐與共同基金的管理密碼分開維護。',
+      steps:[
+        '選「截止日（相對於用餐日）」：用餐當天截止、前一個供餐日截止，或前兩個供餐日截止。',
+        '若希望同事可以先訂明天、但明天才截止，選「用餐當天截止」即可；同事仍可選下一個供餐日預訂。',
+        '若要在今天收齊明天的訂單，選「前一個供餐日截止」，再設定今天要截止的時間；週末與休息日不算供餐日。',
+        '設定截止時間與提醒時間。提醒時間必須早於截止時間，例如截止 09:30，可設 09:20 提醒。',
+        '要更換點餐管理密碼，在管理員密碼欄填新密碼；留空會保留原密碼。',
+        '按底部「儲存」，回到同事頁核對用餐日期、截止日期及時間，再以新密碼確認下次可登入。',
+        '交接時交代目前截止規則、提醒時間與點餐管理密碼；共同基金的密碼請另外交接。'
+      ],notes:[
+        '改成提前一天截止後，明天的餐可能已在今天截止；系統不會因切換到明天就重新開放。',
+        '推播由排程每 5 分鐘檢查一次，需同事先開啟通知，且到提醒時仍未訂餐才會通知。',
+        '儲存新密碼後，下次登入請用新密碼；已開啟的管理頁可能仍保留登入狀態。'
+      ]}
+  },
+  fund:{
+    dues:{title:'雙月應收與收款',intro:'每兩個月收一次基金：逐月輸入應收，再以雙月合計收款。公開首頁只提供查詢，登錄與修改由管理者處理。',
+      save:'本頁各表單按「新增雙月應收」「儲存修改」「確認登錄收款」等按鈕就直接寫入，沒有另外的全頁儲存按鈕。',
+      steps:[
+        '先選「期別起始月份」。例如 2026-06 代表 6–7 月；一期為連續兩個月，也可跨年。',
+        '確認是本次要公告收取的期別後，按「設為公開首頁期別」，同事進入基金首頁就會預設看到它。只切換查帳期別不會改公開首頁。',
+        '在登錄表單選姓名，分別填兩個月依規定提撥後的應收金額；無應收的月份明確填 0，備註選填。',
+        '核對自動加總的本期金額，按「新增雙月應收」。若已有紀錄，請到該同事卡片按「編輯」，不要重複新增。',
+        '收到款項後，在該同事卡片按「收款」，輸入實際日期及本次實收金額，再按「確認登錄收款」。系統先沖較早月份，再沖下個月；也可分次收款。',
+        '補繳以前期別時，先切回原應收期別再收款，但收款日期仍填實際收到的日期；現金收入會依實際日期入帳。',
+        '按「查看公開首頁」，搜尋姓名核對應繳、已繳及未繳。也可匯出應收 CSV 供交接核帳。'
+      ],notes:[
+        '未登錄不代表 0 元；只有一個月紀錄會顯示待補齊月份。確認兩個月都填完後，同事才能看到完整應繳。',
+        '每人每月只有一筆應收，相同月份即使出現在不同查詢區間，仍是同一筆，不會另建欠款。',
+        '應收不可改得小於已收金額。有任何收款歷史的當月應收不能移除，誤收請到基金收支填原因作廢。',
+        '一次收款若跨兩個月，收支表可能留下兩筆分攤，合計才是本次實收，並非重複收款。',
+        '若送出失敗，先核對明細或保留畫面原樣重試，避免改內容後再次新增。交接應核對公開期別、未繳對象及實際現金。'
+      ],example:'例：6 月應收 100 元、7 月應收 200 元，實收 150 元。\n系統沖銷 6 月 100 元及 7 月 50 元，雙月未繳剩 150 元。'},
+    ledger:{title:'基金收支',intro:'記錄實際收到或支付的現金，核對每筆結餘。應收尚未繳入的金額不會增加基金餘額。',
+      save:'按「儲存收支」或確認作廢後會直接寫入；不需再到其他頁按儲存。',
+      steps:[
+        '先確認期別。期初結餘加本期有效收入減本期有效支出，等於期末結餘。',
+        '同事繳基金請回「雙月應收與收款」按收款；此頁的「其他收入」不會扣減某位同事的未繳金額。',
+        '登錄一般收支時，選「支出」或「其他收入」，填實際日期、收支項目、金額及選填備註。',
+        '核對金額及日期後按「儲存收支」，到下方明細確認日期、收入／支出欄及該筆結餘。',
+        '如果看不到剛新增的記錄，確認實際日期是否落在目前兩個月內；可切換期別查閱。全部基金餘額與本期末結餘可能不同。',
+        '誤登時按該筆「作廢」，填清楚原因，再新增正確記錄。作廢會保留原記錄，並重新計算結餘。',
+        '交接時核對實際現金、未繳名單及尚待處理的支出，必要時匯出收支 CSV；不要以修改期初餘額代替補登收支。'
+      ],notes:[
+        '收入與支出都輸入正數，由類型決定增加或減少；其他收入、支出必須填收支項目。',
+        '跨期補繳的現金屬於實際收款日期，不會倒填到原應收月份。',
+        '同一天多筆交易依系統明細順序顯示累計結餘。作廢記錄可查，但不計入餘額。',
+        '本系統不提供作廢還原；作廢後若原交易仍有效，請另登正確記錄並註明緣由。'
+      ]},
+    settings:{title:'基金設定',intro:'維護基金啟用前的期初餘額、基金同事名單及基金管理密碼。此頁與點餐設定分開。',
+      save:'名單與期初餘額按「儲存基金設定」；改密碼另按「變更密碼並登出基金」，兩個表單各自儲存。',
+      steps:[
+        '期初基金餘額是第一次使用帳本前已累積的金額，不是本期或目前手上現金。設定一次後，後續收入支出請逐筆登帳。',
+        '核對「基金同事名單」，一行一個完整姓名；新增或移除後，確認沒有空白姓名或重複姓名。',
+        '按「儲存基金設定」。若變更期初餘額，系統會要求確認，因為所有期間的結餘都會重新計算。',
+        '要換管理者或修改密碼，輸入目前基金密碼、新密碼及再次確認；新密碼須為 6～64 字，前後不要空白。',
+        '按「變更密碼並登出基金」，所有基金登入狀態會失效；回管理者入口，用新密碼重新登入確認。',
+        '交接時確認期初餘額來源、名單、目前公開收款期別、未繳金額與實際現金，再交接基金專用密碼。'
+      ],notes:[
+        '移除姓名會保留其歷史應收及收款；已有帳目時請先核對再更名，舊帳不會自動改姓名。',
+        '基金名單首次啟用時複製點餐名單，之後各自維護；這裡改名單不會同步改點餐。',
+        '基金密碼與點餐管理密碼不同，更改基金密碼不會更改點餐密碼。',
+        '若忘記基金密碼，需由 Apps Script 專案擁有者重設基金密碼設定；公開查詢仍可使用。不要清空基金分頁來重新啟用。'
+      ]}
+  }
+};
+function adminHelpHtml(system,tab){
+  const key=system+'.'+tab,help=ADMIN_HELP[system]&&ADMIN_HELP[system][tab];if(!help)return'';
+  const previous=$('#admin-help');
+  if(previous&&previous.dataset&&previous.dataset.helpKey)ADMIN_HELP_OPEN[previous.dataset.helpKey]=previous.open;
+  return `<details class="card admin-help" id="admin-help" data-help-key="${key}" ${ADMIN_HELP_OPEN[key]?'open':''} ontoggle="ADMIN_HELP_OPEN['${key}']=this.open"><summary>📖 ${esc(help.title)}使用說明（點選展開／收合）</summary><div class="admin-help-content"><p>${esc(help.intro)}</p><p class="admin-help-save"><b>儲存方式：</b>${esc(help.save)}</p><h4>操作步驟</h4><ol>${help.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>${help.example?`<h4>範例</h4><p class="admin-help-example">${esc(help.example)}</p>`:''}<h4>核對與交接提醒</h4><ul>${help.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></div></details>`;
+}
 
 let ME=stored('localStorage','yd_me'),TOK=stored('sessionStorage','yd_tok'),NAMES=[],ST=null,Q={},KEY='',TAB='orders',AD=null,C=null,AY='',RID='',timer=null,LK='',TT=null,INIT={},PS='hide',PSI=false,DT='',ALOAD=0;
 let FTOK=stored('sessionStorage','yd_fund_tok'),FD=null,FM='',FTAB='dues',FSEQ=0,FEDIT=null,FRECEIPT='',FBUSY=false,FPENDING={},FPUBLIC=null,FQUERY='';
@@ -381,7 +536,7 @@ function renderAdmin(){
   $('#who').innerHTML=`管理員 <button onclick="logout()">登出</button>`;
   const T=[['orders','訂單管理'],['menu','餐廳與菜單'],['sched','每日排程'],['hol','休息日'],['staff','員工名單'],['set','設定']];
   $('#app').innerHTML=`<div class="tabs">${T.map(t=>`<button class="${TAB===t[0]?'on':''}" onclick="TAB='${t[0]}';renderAdmin()">${t[1]}</button>`).join('')}</div>`+
-    ({orders:aOrders,menu:aMenu,sched:aSched,hol:aHol,staff:aStaff,set:aSet}[TAB])()+(TAB==='orders'?'':`<div class="bar" style="background:var(--red)"><span>修改後請按儲存才會生效</span><button onclick="saveC()">💾 儲存</button></div>`);
+    adminHelpHtml('lunch',TAB)+({orders:aOrders,menu:aMenu,sched:aSched,hol:aHol,staff:aStaff,set:aSet}[TAB])()+(TAB==='orders'?'':`<div class="bar" style="background:var(--red)"><span>修改後請按儲存才會生效</span><button onclick="saveC()">💾 儲存</button></div>`);
 }
 const hol=d=>(C.holidays||[]).find(x=>x.date===d);
 const rest=id=>C.restaurants.find(r=>r.id===id)||C.restaurants[0];
@@ -452,7 +607,7 @@ function aSched(){
 }
 function aHol(){
   C.holidays=C.holidays||[];const t=ymd(new Date()),H=C.holidays.slice().sort((a,b)=>a.date<b.date?-1:1);
-  return `<div class="card"><h3>新增休息日</h3><p class="muted">列入的日期，同事開啟系統只會看到「休息日」，不能點餐，也不會寄提醒信。週六、日本來就不供餐，不用設定。連假請填「到」，會一次加入期間內的平日。</p>
+  return `<div class="card"><h3>新增休息日</h3><p class="muted">列入的日期不供餐，預訂日期會略過，當日不發出訂餐推播。週六、日本來就不供餐，不用設定。連假請填「到」，會一次加入期間內的平日。</p>
   <div class="row"><div><label>日期（起）</label><input id="hd" type="date"></div><div><label>到（選填）</label><input id="he" type="date"></div></div>
   <label style="margin-top:10px">名稱</label><input id="hn" placeholder="例如：春節、清明節、中秋節">
   <div class="acts"><button class="p" onclick="addH()">＋ 加入</button></div></div>
@@ -476,7 +631,7 @@ function bulkH(){
 function delH(d){C.holidays=C.holidays.filter(x=>x.date!==d);renderAdmin()}
 function clearPastH(){const t=ymd(new Date());C.holidays=C.holidays.filter(x=>x.date>=t);renderAdmin()}
 function aStaff(){
-  return `<div class="card"><h3>員工名單（${C.employees.length} 人）</h3><p class="muted">Email 選填，填寫後系統會在每天提醒時間寄信給「尚未訂餐」的同事。</p>
+  return `<div class="card"><h3>員工名單（${C.employees.length} 人）</h3><p class="muted">姓名用於登入選單、訂單及未訂餐名單。提醒採裝置推播，同事須在自己的裝置開啟通知，不需填寫 Email。</p>
   ${C.employees.map((e,i)=>`<div class="ed2"><input value="${esc(e.name)}" oninput="C.employees[${i}].name=this.value">${((AD&&AD.push)||{})[e.name]?`<span class="chip g">🔔 ${AD.push[e.name]} 台裝置已開啟提醒</span>`:'<span class="chip">未開啟提醒</span>'}<button class="d" onclick="C.employees.splice(${i},1);renderAdmin()">移除</button></div>`).join('')}
   <div class="acts"><button onclick="C.employees.push({name:'',email:''});renderAdmin()">＋ 新增員工</button></div></div>
   <div class="card"><h3>批次貼上名單</h3><p class="muted">一行一個姓名（可直接從 Excel 貼上），已存在的名字會自動略過。</p>
@@ -544,10 +699,10 @@ function fundRequestId(kind,payload){
 function renderFund(){
   setRN('共同基金收支');$('#who').innerHTML='基金管理者 <button onclick="fundLogout()">登出</button>';
   const s=FD.summary;
-  $('#app').innerHTML=`<div class="tabs">${[['dues','雙月應收與收款'],['ledger','基金收支'],['settings','基金設定']].map(([k,n])=>`<button class="${FTAB===k?'on':''}" onclick="fundTab('${k}')">${n}</button>`).join('')}</div>
+  $('#app').innerHTML=`<div class="tabs">${[['dues','雙月應收與收款'],['ledger','基金收支'],['settings','基金設定']].map(([k,n])=>`<button class="${FTAB===k?'on':''}" onclick="fundTab('${k}')">${n}</button>`).join('')}</div>${adminHelpHtml('fund',FTAB)}
     <div class="card"><div class="row"><div><label for="fund-month">期別起始月份</label><input id="fund-month" type="month" min="2000-01" max="2100-11" value="${FM}" onchange="fundOpenMonth(this.value)"></div><div class="acts" style="align-self:end"><button onclick="fundShift(-1)">上一期</button><button onclick="fundShift(1)">下一期</button><button onclick="fundOpenMonth(FM)">重新整理</button></div></div><p class="fund-period-note"><b>${fundPeriodLabel(FM)}</b>，每期連續兩個月。</p><p class="fund-note">公開首頁預設期別：${fundPeriodLabel(FD.publicPeriodStart)}</p><div class="acts"><button onclick="fundPublishPeriod()">設為公開首頁期別</button><button onclick="loadFundPublic()">查看公開首頁</button></div></div>
     <div class="stats">${[['本期應收',s.due],['本期應收已繳',s.paid],['本期尚未收',s.outstanding],['截至本期末結餘',s.closing]].map(([n,v])=>`<div class="stat"><span>${n}</span><strong>${money(v)}</strong></div>`).join('')}</div>
-    ${FTAB==='dues'?fundDuesHtml():FTAB==='ledger'?fundLedgerHtml():fundSettingsHtml()}${fundGuide()}`;
+    ${FTAB==='dues'?fundDuesHtml():FTAB==='ledger'?fundLedgerHtml():fundSettingsHtml()}`;
 }
 function fundDuesHtml(){
   const edit=FEDIT,names=[...new Set(FD.employees.concat(edit?[edit.employee]:[]))];
