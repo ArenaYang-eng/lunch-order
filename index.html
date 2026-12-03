@@ -43,6 +43,7 @@ td input[type=checkbox]{width:22px;height:22px}
 .pushbox{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px dashed #e5cfae;border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:.88rem;line-height:1.5}.pushbox button{white-space:nowrap}
 .guide h3{margin:4px 0 6px}.guide ol,.guide ul{margin:0 0 10px;padding-left:1.3em;line-height:1.8}.guide details{margin-top:6px}.guide summary{cursor:pointer;font-weight:700}
 .dtabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.dtabs button{flex:1;min-width:130px}
+.restaurant-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.restaurant-contact p{margin:0;line-height:1.7}.call-restaurant{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--green);color:#fff;text-decoration:none;font-weight:700}
 .qty button.off,button.off{opacity:.45;cursor:not-allowed}
 .why{background:#fff5e6;border:2px solid #ffc978;color:#96590a;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-weight:700;font-size:.9rem;line-height:1.6}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);background:#49382d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.92rem;line-height:1.5;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:100}
@@ -57,7 +58,7 @@ td input[type=checkbox]{width:22px;height:22px}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.02.7</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.03.8</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -66,7 +67,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.02.7</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.03.8</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -343,9 +344,9 @@ function aOrders(){
    <p class="muted" style="margin:8px 0 0">${AD.date}（${wd(AD.date)}）｜截止 ${esc(C.settings.cutoff)} <span class="chip ${AD.locked?'':'g'}">${AD.locked?'已截止':'開放中'}</span>${hol(AD.date)?`<span class="chip">🎌 休息日：${esc(hol(AD.date).name)}</span>`:''} ${R.phone?'｜電話 '+esc(R.phone):''}</p>
    <div class="dtabs" style="margin-top:10px">${(AD.orderDates||[]).map(x=>`<button class="${x.date===AD.date?'p':''}" onclick="loadAdmin('${x.date}')">${mdw(x.date)}：${x.count} 筆</button>`).join('')}</div>
    <p id="admin-sync" class="muted">目前顯示用餐日 ${AD.date} 的訂單，每 30 秒更新；其他用餐日請按上方日期查看。</p>
-   <div class="acts"><button onclick="copyTxt()">📋 複製給餐廳</button><button onclick="csv()">⬇ 匯出 CSV</button><button onclick="loadAdmin()">🔄 重新整理</button></div></div>
+   <div class="acts"><button onclick="loadAdmin()">🔄 重新整理</button></div></div>
   <div class="stats"><div class="stat"><span>訂單</span><strong>${o.length} 筆</strong></div><div class="stat"><span>總份數</span><strong>${qty} 份</strong></div><div class="stat"><span>總金額</span><strong>${money(amt)}</strong></div><div class="stat"><span>已收款</span><strong>${money(paid)}</strong></div></div>
-  <div class="card"><h3>向餐廳訂購彙總</h3>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
+  <div class="card" id="restaurant-summary"><h3>向餐廳訂購彙總</h3><div class="restaurant-contact"><p>${esc(R.name)}<br><span class="muted">用餐日 ${AD.date}（${wd(AD.date)}）</span></p>${R.phone?`<a class="call-restaurant" href="tel:${esc(R.phone)}">📞 撥打餐廳 ${esc(R.phone)}</a>`:''}</div>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
   <div class="card"><h3>訂單明細</h3><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
   ${o.map(x=>`<tr><td><b>${esc(x.employee)}</b></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td class="num">${money(x.total)}</td><td class="muted">${esc(x.memo)}</td>
   <td><input type="checkbox" ${x.ordered?'checked':''} onchange="flag('${x.id}','ordered',this.checked)"></td><td><input type="checkbox" ${x.paid?'checked':''} onchange="flag('${x.id}','paid',this.checked)"></td><td><button class="d" onclick="delO('${x.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="text-align:center">這天還沒有人訂餐</td></tr>'}</table></div></div>
@@ -354,16 +355,6 @@ function aOrders(){
 async function setDay(id){if(id===C.defaultRest)delete C.schedule[AD.date];else C.schedule[AD.date]=id;await call('adminSaveCfg',TOK,C);loadAdmin(AD.date)}
 async function flag(id,f,v){const o=AD.orders.find(x=>x.id===id);o[f]=v;await call('adminFlag',TOK,id,f,v);renderAdmin()}
 async function delO(id){if(confirm('確定刪除這筆訂單？')){await call('adminDel',TOK,id);loadAdmin()}}
-function copyTxt(){
-  const ty={};AD.orders.forEach(x=>x.items.forEach(i=>ty[i.name]=(ty[i.name]||0)+i.qty));
-  const t=`【${rest(AD.restId).name}】訂單\n日期：${AD.date}（${wd(AD.date)}）\n\n`+(Object.entries(ty).map(e=>e[0]+' × '+e[1]).join('\n')||'（無）')+`\n\n共 ${Object.values(ty).reduce((a,b)=>a+b,0)} 份／${AD.orders.length} 位\n總金額：${money(AD.orders.reduce((s,x)=>s+x.total,0))}`;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('已複製'),()=>prompt('請手動複製',t));
-}
-function csv(){
-  const r=[['姓名','餐點','數量','單價','小計','備註','已訂','已收款']];
-  AD.orders.forEach(o=>o.items.forEach(i=>r.push([o.employee,i.name,i.qty,i.price,i.qty*i.price,o.memo,o.ordered?'是':'否',o.paid?'是':'否'])));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='訂單_'+AD.date+'.csv';a.click();
-}
 function aMenu(){
   const r=rest(RID);RID=r.id;
   return `<div class="card"><div class="row"><div><label>選擇餐廳</label><select onchange="RID=this.value;renderAdmin()">${C.restaurants.map(x=>`<option value="${x.id}" ${x.id===RID?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
