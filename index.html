@@ -63,7 +63,7 @@ td input[type=checkbox]{width:22px;height:22px}
 .review-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}.review-rank,.review-order{border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:10px 0}.review-metric{min-width:0;border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:14px 0}.review-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 10px}.review-stars label{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.9rem;cursor:pointer;background:#f6f0e4;border-radius:8px;padding:10px 2px}.review-stars input{width:auto;margin:0;accent-color:#397e43}.review-stars label:has(input:checked){background:#d5edd9;color:#215b2c}.review-averages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#rating-form{scroll-margin-top:20px}.review-order select{margin:10px 0}.review-metric input[type=text]{width:100%}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.04.11</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.04.12</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.04.12：</b>新增評價操作、排行榜及星級說明；新增獨立維護者登入，可管理點餐與共同基金，並重設管理密碼。</li><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -72,7 +72,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.04.11</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.04.12</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -255,14 +255,14 @@ const ADMIN_HELP={
         '期初基金餘額是第一次使用帳本前已累積的金額，不是本期或目前手上現金。設定一次後，後續收入支出請逐筆登帳。',
         '核對「基金同事名單」，一行一個完整姓名；新增或移除後，確認沒有空白姓名或重複姓名。',
         '按「儲存基金設定」。若變更期初餘額，系統會要求確認，因為所有期間的結餘都會重新計算。',
-        '要換管理者或修改密碼，輸入目前基金密碼、新密碼及再次確認；新密碼須為 6～64 字，前後不要空白。',
-        '按「變更密碼並登出基金」，所有基金登入狀態會失效；回管理者入口，用新密碼重新登入確認。',
+        '要換管理者或修改密碼，一般管理者輸入目前基金密碼、新密碼及再次確認；維護者可直接輸入新密碼重設。新密碼須為 6～64 字，前後不要空白。',
+        '按「變更密碼並登出基金」，一般基金管理者登入狀態會失效，維護者不受影響；回管理者入口，用新密碼重新登入確認。',
         '交接時確認期初餘額來源、名單、目前公開收款期別、未繳金額與實際現金，再交接基金專用密碼。'
       ],notes:[
         '移除姓名會保留其歷史應收及收款；已有帳目時請先核對再更名，舊帳不會自動改姓名。',
         '基金名單首次啟用時複製點餐名單，之後各自維護；這裡改名單不會同步改點餐。',
         '基金密碼與點餐管理密碼不同，更改基金密碼不會更改點餐密碼。',
-        '若忘記基金密碼，需由 Apps Script 專案擁有者重設基金密碼設定；公開查詢仍可使用。不要清空基金分頁來重新啟用。'
+        '若忘記基金密碼，可請系統維護者從管理入口切換身分登入，在基金設定重設；公開查詢仍可使用。不要清空基金分頁來重新啟用。'
       ]}
   }
 };
@@ -378,8 +378,8 @@ async function startOrder(forceLogin,routeSeq){
   $('#app').innerHTML=`${homeStatus()}<div class="acts"><button onclick="openReviews()">⭐ 食堂評價與排行榜</button></div><div class="card"><h2>點餐系統登入</h2><div class="row">
    <div class="card"><label>我是同事（訂餐）</label><select id="ln"><option value="">請選擇你的姓名</option>${NAMES.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
    <div class="acts"><button class="p" onclick="loginEmp()">進入訂餐</button></div></div>
-   <div class="card"><label>訂餐管理者</label><input id="lp" type="password" placeholder="訂餐管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
-   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">預設密碼 1234，登入後請至「設定」修改。</p></div></div></div>${guide()}`;
+   <div class="card"><label for="lrole">管理登入身分</label><select id="lrole"><option value="manager">訂餐管理者</option><option value="maintainer">系統維護者</option></select><label for="lp" style="margin-top:10px">登入密碼</label><input id="lp" type="password" placeholder="訂餐管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
+   <div class="acts"><button class="p" onclick="loginAdmin()">管理端登入</button></div><p class="muted">訂餐管理者使用訂餐密碼（初始為 1234，請修改）；系統維護者請先切換身分，再輸入維護者專用密碼。</p></div></div></div>${guide()}`;
 }
 function showHome(){return openSystem('home')}
 function fundGuide(){return '<div class="card subsystem-guide"><details><summary>共同基金使用說明</summary><ol><li>首頁免登入即可查看雙月應收，輸入姓名可快速篩選。</li><li>管理者由專用入口登入，選擇起始月份；一期包含連續兩個月。</li><li>每位同事分別登錄兩個月的提撥金額，系統自動加總；每月金額可先彙整上下半月後輸入。</li><li>收到款項後登錄實收金額，可分次繳或跨期補繳；系統先沖銷較早月份的未收。</li><li>收支依實際日期入帳，未繳應收不計入現金餘額。誤登可填原因作廢。</li></ol></details></div>'}
@@ -391,7 +391,7 @@ async function startFund(forceLogin,routeSeq){
 function showFundLogin(){
   FSEQ++;clearInterval(timer);
   $('#who').innerHTML='';
-  $('#app').innerHTML='<div class="card"><h2>共同基金管理登入</h2><p class="muted">登錄應收與管理收支，請使用基金管理者專用密碼。</p><label for="fp">基金專用密碼</label><input id="fp" type="password" autocomplete="current-password" placeholder="基金專用密碼" onkeydown="if(event.key===\'Enter\')loginFund()"><div class="acts"><button class="p" onclick="loginFund()">基金管理登入</button><button onclick="loadFundPublic()">返回應收查詢</button></div></div>'+fundGuide();
+  $('#app').innerHTML='<div class="card"><h2>共同基金管理登入</h2><p class="muted">登錄應收與管理收支。可選基金管理者，或使用獨立密碼的系統維護者。</p><label for="frole">管理登入身分</label><select id="frole"><option value="manager">基金管理者</option><option value="maintainer">系統維護者</option></select><label for="fp" style="margin-top:10px">登入密碼</label><input id="fp" type="password" autocomplete="current-password" placeholder="基金專用密碼" onkeydown="if(event.key===\'Enter\')loginFund()"><div class="acts"><button class="p" onclick="loginFund()">基金管理登入</button><button onclick="loadFundPublic()">返回應收查詢</button></div></div>'+fundGuide();
 }
 async function fundAdminEntry(){
   const routeSeq=ROUTESEQ;
@@ -439,7 +439,7 @@ function renderFundPublicRows(){
   $('#fund-public-rows').innerHTML=rows.map(r=>`<article class="fund-person"><h3>${esc(r.employee)}<span class="chip ${r.complete&&r.outstanding===0?'g':''}">${!r.registered?'尚未登錄':!r.complete?'待補齊月份':r.outstanding===0?(r.amount===0?'本期無須繳款':'已繳清'):r.paid>0?'部分已繳':'尚未繳款'}</span></h3>${r.registered?`<dl><div><dt>${r.complete?'本期應繳':'已登錄應收'}</dt><dd>${money(r.amount)}</dd></div><div><dt>已繳</dt><dd>${money(r.paid)}</dd></div><div><dt>尚須繳納</dt><dd>${money(r.outstanding)}</dd></div></dl>${!r.complete?'<p class="fund-note">部分月份尚未登錄，金額為已登錄部分，請等候管理者補齊。</p>':''}`:'<p class="fund-note">本期應收尚待管理者登錄。</p>'}<details><summary>查看兩個月明細</summary>${r.months.map(m=>`<p>${fundMonthLabel(m.month)}：${m.registered?'應收 '+money(m.amount)+'／已繳 '+money(m.paid)+'／未繳 '+money(m.outstanding):'尚未登錄'}</p>`).join('')}</details></article>`).join('')||'<p>找不到符合的姓名，請調整搜尋文字。</p>';
 }
 function loginEmp(){const n=$('#ln').value;if(!n)return alert('請先選擇姓名');ME=n;DT='';remember('localStorage','yd_me',n);remember('sessionStorage','yd_role','employee');loadEmp(true)}
-async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value);remember('sessionStorage','yd_tok',TOK);remember('sessionStorage','yd_role','lunch');await loadAdmin()}
+async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value,$('#lrole').value);remember('sessionStorage','yd_tok',TOK);remember('sessionStorage','yd_role','lunch');await loadAdmin()}
 function logout(){ALOAD++;ESEQ++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');openSystem('order',true)}
 
 /* ===== 訂閱端 ===== */
@@ -536,7 +536,7 @@ async function refreshAdmin(){
 }
 function renderAdmin(){
   setRN('管理端');
-  $('#who').innerHTML=`管理員 <button onclick="logout()">登出</button>`;
+  $('#who').innerHTML=`${AD.accessRole==='maintainer'?'系統維護者':'管理員'} <button onclick="logout()">登出</button>`;
   const T=[['orders','訂單管理'],['menu','餐廳與菜單'],['sched','每日排程'],['hol','休息日'],['staff','員工名單'],['set','設定']];
   $('#app').innerHTML=`<div class="tabs">${T.map(t=>`<button class="${TAB===t[0]?'on':''}" onclick="TAB='${t[0]}';renderAdmin()">${t[1]}</button>`).join('')}</div>`+
     adminHelpHtml('lunch',TAB)+({orders:aOrders,menu:aMenu,sched:aSched,hol:aHol,staff:aStaff,set:aSet}[TAB])()+(TAB==='orders'?'':`<div class="bar" style="background:var(--red)"><span>修改後請按儲存才會生效</span><button onclick="saveC()">💾 儲存</button></div>`);
@@ -669,7 +669,7 @@ async function fundWork(work){
 }
 async function loginFund(){
   return fundWork(async()=>{
-    const routeSeq=ROUTESEQ,fundSeq=FSEQ,token=await quiet('fundLogin',$('#fp').value);
+    const routeSeq=ROUTESEQ,fundSeq=FSEQ,token=await quiet('fundLogin',$('#fp').value,$('#frole').value);
     if(routeSeq!==ROUTESEQ||fundSeq!==FSEQ||APP_CONTEXT!=='fund')return;
     FTOK=token;FTAB='dues';FEDIT=null;FRECEIPT='';
     remember('sessionStorage','yd_fund_tok',token);remember('sessionStorage','yd_role','fund');
@@ -700,7 +700,7 @@ function fundRequestId(kind,payload){
   FPENDING[kind]={key,id};return id;
 }
 function renderFund(){
-  setRN('共同基金收支');$('#who').innerHTML='基金管理者 <button onclick="fundLogout()">登出</button>';
+  setRN('共同基金收支');$('#who').innerHTML=(FD.accessRole==='maintainer'?'系統維護者':'基金管理者')+' <button onclick="fundLogout()">登出</button>';
   const s=FD.summary;
   $('#app').innerHTML=`<div class="tabs">${[['dues','雙月應收與收款'],['ledger','基金收支'],['settings','基金設定']].map(([k,n])=>`<button class="${FTAB===k?'on':''}" onclick="fundTab('${k}')">${n}</button>`).join('')}</div>${adminHelpHtml('fund',FTAB)}
     <div class="card"><div class="row"><div><label for="fund-month">期別起始月份</label><input id="fund-month" type="month" min="2000-01" max="2100-11" value="${FM}" onchange="fundOpenMonth(this.value)"></div><div class="acts" style="align-self:end"><button onclick="fundShift(-1)">上一期</button><button onclick="fundShift(1)">下一期</button><button onclick="fundOpenMonth(FM)">重新整理</button></div></div><p class="fund-period-note"><b>${fundPeriodLabel(FM)}</b>，每期連續兩個月。</p><p class="fund-note">公開首頁預設期別：${fundPeriodLabel(FD.publicPeriodStart)}</p><div class="acts"><button onclick="fundPublishPeriod()">設為公開首頁期別</button><button onclick="loadFundPublic()">查看公開首頁</button></div></div>
@@ -764,7 +764,7 @@ async function voidFundEntry(i){
 }
 function fundSettingsHtml(){
   return `<form class="card" onsubmit="event.preventDefault();saveFundSettings()"><h2>共同基金設定</h2><label for="fund-opening">期初基金餘額（所有帳目開始前，元）</label><input id="fund-opening" type="number" min="0" max="999999999.99" step="0.01" value="${FD.settings.openingBalance}" required><p class="fund-note">請填第一次使用前已累積的基金金額。變更會影響所有月份的結餘，並保留異動紀錄。</p><label for="fund-names">基金同事名單（一行一人）</label><textarea id="fund-names" rows="9" required>${esc(FD.employees.join('\n'))}</textarea><p class="fund-note">首次啟用複製訂餐名單，之後各自維護。移除姓名會保留其歷史應收與收款。</p><div class="acts"><button class="p" type="submit">儲存基金設定</button></div></form>
-    <form class="card" onsubmit="event.preventDefault();changeFundPin()"><h2>變更基金管理密碼</h2><label for="fund-current-pin">目前基金密碼</label><input id="fund-current-pin" type="password" autocomplete="current-password" required><label for="fund-new-pin" style="margin-top:10px">新密碼（6～64 字）</label><input id="fund-new-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><label for="fund-confirm-pin" style="margin-top:10px">再輸入一次新密碼</label><input id="fund-confirm-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><p class="fund-note">變更後所有基金登入狀態會失效，需重新登入。訂餐管理密碼另行維護。</p><div class="acts"><button type="submit">變更密碼並登出基金</button></div></form>`;
+    <form class="card" onsubmit="event.preventDefault();changeFundPin()"><h2>變更基金管理密碼</h2>${FD.accessRole==='maintainer'?'<p class="fund-note">目前以系統維護者登入，可直接重設基金管理密碼，不需原基金密碼。此處不會更改維護者密碼。</p><input id="fund-current-pin" type="hidden" value="">':'<label for="fund-current-pin">目前基金密碼</label><input id="fund-current-pin" type="password" autocomplete="current-password" required>'}<label for="fund-new-pin" style="margin-top:10px">新密碼（6～64 字）</label><input id="fund-new-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><label for="fund-confirm-pin" style="margin-top:10px">再輸入一次新密碼</label><input id="fund-confirm-pin" type="password" autocomplete="new-password" minlength="6" maxlength="64" required><p class="fund-note">變更後一般基金管理者的登入狀態會失效；維護者專用密碼與登入權限不受影響。本次操作完成會返回基金首頁，再由管理者入口登入。訂餐管理密碼另行維護。</p><div class="acts"><button type="submit">變更密碼並登出基金</button></div></form>`;
 }
 async function saveFundSettings(){
   return fundWork(async()=>{
@@ -789,6 +789,12 @@ function fundExport(kind){
 /* ===== 食堂評價 ===== */
 let RV=null,RM=null,RDETAIL=null,RSELECT='',RSEQ=0,RDSEQ=0,RDRAFT=null,RBUSY=false,RPENDING=null,RINTENT='',RMIN=1,RSORT='score';
 function openReviews(id){RINTENT=id||'';return openSystem('reviews')}
+function reviewGuideHtml(){return `<div class="card review-help"><h2>評價制度使用說明</h2><p>第一次使用請展開下列說明；已熟悉可直接按「我要填寫評價」。</p>
+  <details><summary>如何填寫、修改與確認評價？</summary><ol><li>到「我的用餐評價」選擇本人姓名，再按紅色「查看我的訂單與評價」。選完姓名仍須按按鈕才會查詢。</li><li>在下方訂單清單找出已吃過的日期與食堂，按「填寫評價」。只能評價自己的現存訂單，且用餐日期必須已到；請吃完再填寫。</li><li>11 個項目各選 1～5 星（皆必填）。每項備註可不填，最多 120 字；備註會公開，請勿填私人資料。</li><li>核對後按「儲存評價」。成功後出現「修改評價」及總分，排行榜筆數會更新。</li><li>想調整時按「修改評價」，改完再儲存。同一筆訂單只算一份評價，修改不增加筆數；若有多種餐點，評的是這筆訂單整體用餐經驗。</li></ol><p class="muted">沿用訂餐的姓名選擇方式，沒有個人密碼。公開明細不顯示評價人姓名，但試算表管理者可核對，因此不屬於匿名評價。</p></details>
+  <details><summary>1～5 星代表什麼？11 個項目怎麼評？</summary><p><b>1★ 很不滿意　2★ 不滿意　3★ 普通　4★ 滿意　5★ 很滿意</b></p><p>所有項目都以你的「滿意程度」評分。鹹淡並非越鹹分數越高，油量也不是越油或越少油就一定高分；依是否合適評分，差異寫在備註。</p><div class="tw"><table><tr><th>項目</th><th>判斷方向與備註範例</th></tr><tr><td>口味</td><td>整體好不好吃；好吃／普通／不合口味</td></tr><tr><td>鹹淡</td><td>調味是否合適；剛好／偏鹹／偏淡</td></tr><tr><td>油量</td><td>油膩程度是否合適；適中／太油／不油</td></tr><tr><td>蔬菜量</td><td>蔬菜份量是否滿意；很多／普通／很少</td></tr><tr><td>份量</td><td>整份餐是否足夠；超大／剛好／偏少</td></tr><tr><td>肉量／主菜</td><td>主菜份量是否滿意；肉很多／剛好／太少</td></tr><tr><td>飯的軟硬度</td><td>飯的口感是否合適；鬆軟／偏硬／太軟</td></tr><tr><td>新鮮度</td><td>食材狀態是否滿意；很新鮮／普通／有疑慮</td></tr><tr><td>溫度（外送）</td><td>送到後的溫度是否合適；還很熱／微溫／已涼</td></tr><tr><td>包裝</td><td>容器與運送完整性；完整／有漏湯／壓壞</td></tr><tr><td>性價比</td><td>以實際價格衡量是否值得；很值得／普通／偏貴</td></tr></table></div><p>例：鹹淡剛好、自己很滿意，可給 5 星；若覺得太鹹且不滿意，可給 2 星並備註「偏鹹」。各人偏好不同，具體備註比單看星數更有幫助。</p></details>
+  <details><summary>排行榜、平均分數與筆數如何看？</summary><ul><li>一份評價的整體分數＝11 個項目的平均；食堂整體平均＝所有有效評價的 11 項等權平均，顯示到小數兩位。</li><li>「排序項目」可選整體平均，或只比較口味、蔬菜量等單項平均；各項分數越高表示該項越滿意。</li><li>「至少幾筆評價」可選 1、3、5、10 筆，少於門檻的食堂不顯示在當前榜單；這不代表它的評分是零。</li><li>「筆數」是一共幾份有效訂單評價，「人數」是不同姓名的人數；同一人不同日期訂餐可各評一筆。</li><li>按「查看各項分數與備註」看 11 項平均與最近更新的 30 筆有效評價，逐筆點開可看星數、餐點與備註。</li><li>同分時優先依評價筆數排序；人數、樣本量與用餐情境都要一起比較，少數人的高分不能直接判定最佳食堂。</li></ul><p>尚無評價的食堂列在「尚無評價的食堂」。共 0 筆代表還沒有有效評價，不影響開始填寫。</p></details>
+  <details><summary>找不到填寫按鈕、食堂待補登或儲存失敗怎麼辦？</summary><ul><li><b>食堂待補登：</b>舊訂單沒有保存當時食堂。請訂餐管理者到「訂單管理」選該用餐日，展開「舊訂單補登食堂」，核對實際食堂後逐筆補登。不要依目前排程猜測。補完後，再按「查看我的訂單與評價」。</li><li><b>用餐日期尚未到：</b>未來訂單尚不能評價，請用餐當天吃完再填寫。</li><li><b>尚無訂單：</b>確認姓名與原訂餐姓名一致。只顯示最近 100 筆現存訂單，取消或刪除的訂單不會出現。</li><li><b>訂單已異動、暫不計分：</b>餐點內容或食堂與原評價不同，請按「重新確認評價」，核對後儲存；取消或刪除訂單，其舊評價也不再列入排行榜。</li><li><b>儲存失敗或逾時：</b>先查詢自己的評價是否已儲存；不要換內容後連續重送。若提示其他視窗已修改，重新查詢最新評價再編輯。</li><li><b>找不到函式或頁面版本不一致：</b>請維護者確認 Apps Script 與 GitHub 前端都已更新，且 Apps Script 既有網頁應用程式已部署為新版本。</li></ul></details></div>`}
+
 async function startReviews(seq){
   setContext('reviews');$('#rn').textContent='用餐經驗與食堂排行榜';
   const [init,data]=await Promise.all([quiet('getInit'),quiet('reviewOverview')]);if(seq!==ROUTESEQ)return;
@@ -801,12 +807,12 @@ function renderReviews(){
   $('#who').innerHTML='';
   const metric=RSORT==='score'?null:RSORT;
   const rows=RV.restaurants.filter(r=>r.count>=RMIN).slice().sort((a,b)=>(metric?b.averages[metric]-a.averages[metric]:b.score-a.score)||b.count-a.count);
-  $('#app').innerHTML=`<div class="acts"><button onclick="openSystem('order')">返回點餐</button><button onclick="openReviews()">重新整理排行榜</button></div>
+  $('#app').innerHTML=`<div class="acts"><button onclick="openSystem('order')">返回點餐</button><button onclick="openReviews()">重新整理排行榜</button><button class="p" onclick="$('#review-entry').scrollIntoView({behavior:'smooth',block:'start'})">我要填寫評價</button></div>${reviewGuideHtml()}
   <div class="card"><h2>食堂排行榜</h2><p>每項 1～5 星表示滿意程度：1 很不滿意、2 不滿意、3 普通、4 滿意、5 很滿意。鹹淡與油量也依滿意程度評分，偏鹹、太油等請寫在備註。</p><p class="muted">總分為 11 項等權平均；每筆有效訂單一份評價，可修改。共 ${RV.totalReviews} 筆。樣本少時排名僅供參考，請一併比較評價筆數與參與人數。</p>
   <div class="row"><div><label for="rmin">至少幾筆評價</label><select id="rmin" onchange="RMIN=+this.value;renderReviews()">${[1,3,5,10].map(n=>`<option value="${n}" ${RMIN===n?'selected':''}>${n} 筆</option>`).join('')}</select></div><div><label for="rsort">排序項目</label><select id="rsort" onchange="RSORT=this.value;renderReviews()"><option value="score">整體平均</option>${RV.metrics.map(m=>`<option value="${m.key}" ${RSORT===m.key?'selected':''}>${esc(m.label)}</option>`).join('')}</select></div></div>
   <div class="review-ranks">${rows.map((r,i)=>`<section class="review-rank"><h3>${i+1}. ${esc(r.name)}${r.active?'':'（已停用）'}</h3><p><b>${ratingNumber(metric?r.averages[metric]:r.score)}</b> · ${r.count} 筆 · ${r.reviewerCount} 人</p><button data-rest="${esc(r.id)}" onclick="showRestaurantReviews(this.dataset.rest)">查看各項分數與備註</button></section>`).join('')||'<p class="muted">尚無符合條件的評價，歡迎用餐後分享。</p>'}</div>
   <details><summary>尚無評價的食堂</summary><p>${RV.restaurants.filter(r=>!r.count).map(r=>esc(r.name)).join('、')||'目前所有食堂皆有評價'}</p></details></div>
-  <div class="card"><h2>我的用餐評價</h2><p class="muted">請選擇本人姓名，僅針對實際吃過的餐點填寫。沿用訂餐的姓名選擇方式，沒有個人密碼；公開內容不顯示姓名，但管理者可在試算表核對。備註會公開，請勿填個資。</p><label for="review-name">本人姓名</label><select id="review-name"><option value="">請選擇本人姓名</option>${NAMES.map(n=>`<option ${ME===n?'selected':''}>${esc(n)}</option>`).join('')}</select><div class="acts"><button class="p" onclick="loadMyReviews($('#review-name').value)">查看我的訂單與評價</button></div><div id="review-mine"></div></div><div id="review-detail"></div>`;
+  <div class="card" id="review-entry" style="scroll-margin-top:150px"><h2>我的用餐評價</h2><p><b>① 選本人姓名 → ② 按下方紅色按鈕 → ③ 找用餐日期，按「填寫評價」。</b></p><p class="muted">請選擇本人姓名，僅針對實際吃過的餐點填寫。沿用訂餐的姓名選擇方式，沒有個人密碼；公開內容不顯示姓名，但管理者可在試算表核對。備註會公開，請勿填個資。</p><label for="review-name">本人姓名</label><select id="review-name"><option value="">請選擇本人姓名</option>${NAMES.map(n=>`<option ${ME===n?'selected':''}>${esc(n)}</option>`).join('')}</select><div class="acts"><button class="p" onclick="loadMyReviews($('#review-name').value)">查看我的訂單與評價</button></div><div id="review-mine"></div></div><div id="review-detail"></div>`;
   if(RM)renderMyReviews();if(RDETAIL)renderRestaurantReviews();lockReviewForm(RBUSY);
 }
 async function loadMyReviews(name,id){
