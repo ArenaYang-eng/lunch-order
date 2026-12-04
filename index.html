@@ -59,9 +59,11 @@ td input[type=checkbox]{width:22px;height:22px}
 @media(max-width:700px){.menu,.row,.stats{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.row{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr}.ed .d{grid-column:span 2}.sch{grid-template-columns:90px 40px 1fr}}
 @media(max-width:700px){header{flex-wrap:wrap}header>div:first-child{flex:1;min-width:200px}header>div:last-child{width:100%;justify-content:flex-end}header h1{white-space:nowrap}header button,#who{white-space:nowrap}header button{padding:8px 12px}}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
+
+.review-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}.review-rank,.review-order{border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:10px 0}.review-metric{min-width:0;border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:14px 0}.review-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 10px}.review-stars label{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.9rem;cursor:pointer;background:#f6f0e4;border-radius:8px;padding:10px 2px}.review-stars input{width:auto;margin:0;accent-color:#397e43}.review-stars label:has(input:checked){background:#d5edd9;color:#215b2c}.review-averages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#rating-form{scroll-margin-top:20px}.review-order select{margin:10px 0}.review-metric input[type=text]{width:100%}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.03.10</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.04.11</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -70,7 +72,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.03.10</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.04.11</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -93,7 +95,7 @@ function remember(kind,key,value){
 function deadline(p,fn){
   return new Promise((ok,no)=>{
     const menu=fn==='adminImportMenu';
-    const tm=setTimeout(()=>no(new Error(menu?'菜單辨識超過 120 秒未回應，請稍候再試，或改用「貼上文字匯入」。':fn==='submitOrder'||/^fund(Save|Add|Void|Remove|Change)/.test(fn)?'等待寫入回應逾時，資料可能已儲存。請重新整理核對，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),menu?120000:45000);
+    const tm=setTimeout(()=>no(new Error(menu?'菜單辨識超過 120 秒未回應，請稍候再試，或改用「貼上文字匯入」。':fn==='submitOrder'||fn==='reviewSave'||fn==='adminBindReviewRestaurant'||/^fund(Save|Add|Void|Remove|Change)/.test(fn)?'等待寫入回應逾時，資料可能已儲存。請重新整理核對，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),menu?120000:45000);
     Promise.resolve(p).then(v=>{clearTimeout(tm);ok(v)},e=>{clearTimeout(tm);no(e)});
   });
 }
@@ -127,6 +129,7 @@ const ADMIN_HELP={
         '確認當日餐廳、用餐日、截止狀態及訂單筆數。「未訂餐」名單可協助確認是否有同事漏訂。',
         '截止後核對「向餐廳訂購彙總」的各餐點份數、總份數及總金額，點「撥打餐廳」或依電話自行撥號向餐廳訂購。',
         '餐廳確認收單後，在對應同事的訂單勾「已訂」。這代表已向餐廳下訂，該同事之後不能自行修改或取消；按鈕本身不會替你向餐廳送單。',
+        '「食堂評價與排行榜」可查看 11 項平均與樣本數。新訂單會記錄食堂；舊訂單須展開「舊訂單補登食堂」，核對實際食堂後逐筆補登，不可依目前排程猜測。',
         '實際收到餐費後再勾「已收」。上方已收款金額會同步更新；這與是否已向餐廳下訂是兩件事。',
         '誤勾可取消勾選；確定要移除一筆訂單時才按「刪除」並確認，刪除後再核對日期、彙總及筆數。',
         '換管理者時，交接尚未向餐廳訂購的日期、未收款對象與已協調的特殊備註，接任者先按重新整理核對。'
@@ -275,14 +278,14 @@ let FTOK=stored('sessionStorage','yd_fund_tok'),FD=null,FM='',FTAB='dues',FSEQ=0
 let APP_CONTEXT='home',ROUTESEQ=0,ESEQ=0;
 function setContext(system){
   APP_CONTEXT=system;
-  const titles={home:'工務科庶務系統',order:'點餐系統',fund:'共同基金系統'};
+  const titles={home:'工務科庶務系統',order:'點餐系統',fund:'共同基金系統',reviews:'食堂評價'};
   $('#page-title').textContent=titles[system];document.title=system==='home'?titles.home:titles[system]+'｜工務科庶務系統';
   $('#release-panel').classList[system==='home'?'remove':'add']('hide');
   $('#home-nav').classList[system==='home'?'add':'remove']('hide');
   $('#subsystem-home').classList[system==='home'?'add':'remove']('hide');
   $('#subsystem-home').textContent=system==='fund'?'基金首頁':'點餐首頁';
 }
-function routeFor(hash){const h=String(hash||'').replace(/^#/,'');return h==='order'?'order':h==='fund'?'fund':'home'}
+function routeFor(hash){const h=String(hash||'').replace(/^#/,'');return ['order','fund','reviews'].includes(h)?h:'home'}
 function routeFromHash(){return routeFor(typeof location==='undefined'?'':location.hash)}
 function openSystem(system,forceLogin){
   if(GAS&&google.script.history&&typeof google.script.history.push==='function'){
@@ -293,7 +296,7 @@ function openSystem(system,forceLogin){
   }
   return boot(!!forceLogin,system);
 }
-function showSubsystemHome(){return openSystem(APP_CONTEXT,APP_CONTEXT!=='fund')}
+function showSubsystemHome(){return openSystem(APP_CONTEXT==='reviews'?'order':APP_CONTEXT,APP_CONTEXT!=='fund')}
 function renderPortal(){
   setContext('home');$('#who').innerHTML='';$('#rn').textContent='科室日常事務服務入口';
   $('#app').innerHTML='<div class="portal-intro"><h2>選擇功能</h2><p class="muted">請選擇要使用的系統。</p></div><div class="portal-grid"><section class="card module-card"><div class="module-icon" aria-hidden="true">🍱</div><h2>點餐系統</h2><p class="muted">同事線上點餐、查看訂單，管理者彙整餐點及收款。</p><button class="p" onclick="openSystem(\'order\')">進入點餐系統</button></section><section class="card module-card fund"><div class="module-icon" aria-hidden="true">💰</div><h2>共同基金系統</h2><p class="muted">免登入查詢雙月應繳金額；管理者另行登入處理應收與收支。</p><button onclick="openSystem(\'fund\')">進入共同基金系統</button></section></div>';
@@ -372,7 +375,7 @@ async function startOrder(forceLogin,routeSeq){
   INIT=init;NAMES=INIT.employees;
   if(!forceLogin&&role==='employee'&&ME&&NAMES.includes(ME)) return loadEmp(true);
   $('#who').innerHTML='';
-  $('#app').innerHTML=`${homeStatus()}<div class="card"><h2>點餐系統登入</h2><div class="row">
+  $('#app').innerHTML=`${homeStatus()}<div class="acts"><button onclick="openReviews()">⭐ 食堂評價與排行榜</button></div><div class="card"><h2>點餐系統登入</h2><div class="row">
    <div class="card"><label>我是同事（訂餐）</label><select id="ln"><option value="">請選擇你的姓名</option>${NAMES.map(n=>`<option>${esc(n)}</option>`).join('')}</select>
    <div class="acts"><button class="p" onclick="loginEmp()">進入訂餐</button></div></div>
    <div class="card"><label>訂餐管理者</label><input id="lp" type="password" placeholder="訂餐管理密碼" onkeydown="if(event.key==='Enter')loginAdmin()">
@@ -489,7 +492,7 @@ function renderEmp(full,keep){
   $('#who').innerHTML=`👤 ${esc(ME)} <button onclick="logout()">登出</button>`;setRN(ST.rest.name);
   if(!full&&$('#bn')){$('#dt').innerHTML=dateTabs();$('#bn').innerHTML=banner();$('#od').innerHTML=myOrder();notifyMaybe();return}
   const r=ST.rest,dis=off(),why=reason(),km=keep?$('#mm').value:'';
-  $('#app').innerHTML=`<div id="dt">${dateTabs()}</div><div id="bn">${banner()}</div>
+  $('#app').innerHTML=`<div class="acts"><button onclick="openReviews()">⭐ 食堂評價與排行榜／我的用餐評價</button></div><div id="dt">${dateTabs()}</div><div id="bn">${banner()}</div>
   <div class="card"><h2>${esc(r.name)}</h2><p class="muted" style="margin:0">${esc(r.note||'')}${r.phone?'｜<a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a>':''}</p>
   <p class="muted" style="margin:6px 0 0">用餐日 ${ST.date}（${wd(ST.date)}）｜截止 <b>${when(ST)}</b></p>
   <div style="margin-top:10px"><label>備註</label><input id="mm" placeholder="例如：不要香菜" value="${esc(ST.order?ST.order.memo:'')}"></div></div>
@@ -506,7 +509,7 @@ function renderEmp(full,keep){
 }
 const total=()=>ST.rest.menu.reduce((s,m)=>s+(Q[m.name]||0)*m.price,0);
 function step(i,d){if(off())return toast(reason());const m=ST.rest.menu[i];Q[m.name]=Math.max(0,Math.min(99,(Q[m.name]||0)+d));$('#q'+i).textContent=Q[m.name];$('#it'+i).classList.toggle('on',Q[m.name]>0);$('#tt').textContent=money(total())}
-function myOrder(){const o=ST.order;return o?`<div class="card" style="margin-top:12px"><h3>你${dl(ST)}的訂單</h3><div class="muted">${o.items.map(i=>`${esc(i.name)} ×${i.qty} <span class="num">$${i.qty*i.price}</span>`).join('<br>')}</div><p style="margin:8px 0 0">總計 <b class="num">${money(o.total)}</b></p><p class="muted" style="margin:4px 0 0">狀態：${o.paid?'已收款':o.ordered?'已向餐廳訂餐':'待管理員彙整'}</p></div>`:''}
+function myOrder(){const o=ST.order;return o?`<div class="card" style="margin-top:12px"><h3>你${dl(ST)}的訂單</h3><div class="muted">${o.items.map(i=>`${esc(i.name)} ×${i.qty} <span class="num">$${i.qty*i.price}</span>`).join('<br>')}</div><p style="margin:8px 0 0">總計 <b class="num">${money(o.total)}</b></p><p class="muted" style="margin:4px 0 0">狀態：${o.paid?'已收款':o.ordered?'已向餐廳訂餐':'待管理員彙整'}</p><button data-order="${esc(o.id)}" onclick="openReviews(this.dataset.order)">查看／填寫用餐評價</button></div>`:''}
 async function sub(){
   if(off())return toast(reason());
   const items=Object.entries(Q).filter(e=>e[1]>0).map(e=>({name:e[0],qty:e[1]}));
@@ -552,7 +555,7 @@ function aOrders(){
    <p id="admin-sync" class="muted">目前顯示用餐日 ${AD.date} 的訂單，每 30 秒更新；其他用餐日請按上方日期查看。</p>
    <div class="acts"><button onclick="loadAdmin()">🔄 重新整理</button></div></div>
   <div class="stats"><div class="stat"><span>訂單</span><strong>${o.length} 筆</strong></div><div class="stat"><span>總份數</span><strong>${qty} 份</strong></div><div class="stat"><span>總金額</span><strong>${money(amt)}</strong></div><div class="stat"><span>已收款</span><strong>${money(paid)}</strong></div></div>
-  <div class="card" id="restaurant-summary"><h3>向餐廳訂購彙總</h3><div class="restaurant-contact"><p>${esc(R.name)}<br><span class="muted">用餐日 ${AD.date}（${wd(AD.date)}）</span></p>${R.phone?`<a class="call-restaurant" href="tel:${esc(R.phone)}">📞 撥打餐廳 ${esc(R.phone)}</a>`:''}</div>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
+  <div class="acts"><button onclick="openReviews()">⭐ 查看食堂評價與排行榜</button></div>${reviewBindingHtml()}<div class="card" id="restaurant-summary"><h3>向餐廳訂購彙總</h3><div class="restaurant-contact"><p>${esc(R.name)}<br><span class="muted">用餐日 ${AD.date}（${wd(AD.date)}）</span></p>${R.phone?`<a class="call-restaurant" href="tel:${esc(R.phone)}">📞 撥打餐廳 ${esc(R.phone)}</a>`:''}</div>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
   <div class="card"><h3>訂單明細</h3><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
   ${o.map(x=>`<tr><td><b>${esc(x.employee)}</b></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td class="num">${money(x.total)}</td><td class="muted">${esc(x.memo)}</td>
   <td><input type="checkbox" ${x.ordered?'checked':''} onchange="flag('${x.id}','ordered',this.checked)"></td><td><input type="checkbox" ${x.paid?'checked':''} onchange="flag('${x.id}','paid',this.checked)"></td><td><button class="d" onclick="delO('${x.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="text-align:center">這天還沒有人訂餐</td></tr>'}</table></div></div>
@@ -783,11 +786,66 @@ function fundExport(kind){
   else rows=[['日期','類型','項目','姓名','應收月份','收入','支出','結餘','備註','狀態','作廢原因'],...FD.entries.map(e=>[e.date,fundType(e.type),e.category,e.employee,e.dueMonth,e.type==='expense'?'':e.amount,e.type==='expense'?e.amount:'',e.balance,e.memo,e.status==='active'?'有效':'作廢',e.voidReason])];
   const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(fundCsvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='共同基金_'+FM+'_'+(kind==='dues'?'應收':'收支')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+/* ===== 食堂評價 ===== */
+let RV=null,RM=null,RDETAIL=null,RSELECT='',RSEQ=0,RDSEQ=0,RDRAFT=null,RBUSY=false,RPENDING=null,RINTENT='',RMIN=1,RSORT='score';
+function openReviews(id){RINTENT=id||'';return openSystem('reviews')}
+async function startReviews(seq){
+  setContext('reviews');$('#rn').textContent='用餐經驗與食堂排行榜';
+  const [init,data]=await Promise.all([quiet('getInit'),quiet('reviewOverview')]);if(seq!==ROUTESEQ)return;
+  INIT=init;NAMES=init.employees;RV=data;RM=null;RDETAIL=null;RSELECT='';RDRAFT=null;renderReviews();
+  if(RINTENT&&ME&&NAMES.includes(ME)){const id=RINTENT;RINTENT='';await loadMyReviews(ME,id)}
+}
+const ratingNumber=n=>n==null?'尚無評價':Number(n).toFixed(2)+' ★';
+function renderReviews(){
+  captureReviewDraft();
+  $('#who').innerHTML='';
+  const metric=RSORT==='score'?null:RSORT;
+  const rows=RV.restaurants.filter(r=>r.count>=RMIN).slice().sort((a,b)=>(metric?b.averages[metric]-a.averages[metric]:b.score-a.score)||b.count-a.count);
+  $('#app').innerHTML=`<div class="acts"><button onclick="openSystem('order')">返回點餐</button><button onclick="openReviews()">重新整理排行榜</button></div>
+  <div class="card"><h2>食堂排行榜</h2><p>每項 1～5 星表示滿意程度：1 很不滿意、2 不滿意、3 普通、4 滿意、5 很滿意。鹹淡與油量也依滿意程度評分，偏鹹、太油等請寫在備註。</p><p class="muted">總分為 11 項等權平均；每筆有效訂單一份評價，可修改。共 ${RV.totalReviews} 筆。樣本少時排名僅供參考，請一併比較評價筆數與參與人數。</p>
+  <div class="row"><div><label for="rmin">至少幾筆評價</label><select id="rmin" onchange="RMIN=+this.value;renderReviews()">${[1,3,5,10].map(n=>`<option value="${n}" ${RMIN===n?'selected':''}>${n} 筆</option>`).join('')}</select></div><div><label for="rsort">排序項目</label><select id="rsort" onchange="RSORT=this.value;renderReviews()"><option value="score">整體平均</option>${RV.metrics.map(m=>`<option value="${m.key}" ${RSORT===m.key?'selected':''}>${esc(m.label)}</option>`).join('')}</select></div></div>
+  <div class="review-ranks">${rows.map((r,i)=>`<section class="review-rank"><h3>${i+1}. ${esc(r.name)}${r.active?'':'（已停用）'}</h3><p><b>${ratingNumber(metric?r.averages[metric]:r.score)}</b> · ${r.count} 筆 · ${r.reviewerCount} 人</p><button data-rest="${esc(r.id)}" onclick="showRestaurantReviews(this.dataset.rest)">查看各項分數與備註</button></section>`).join('')||'<p class="muted">尚無符合條件的評價，歡迎用餐後分享。</p>'}</div>
+  <details><summary>尚無評價的食堂</summary><p>${RV.restaurants.filter(r=>!r.count).map(r=>esc(r.name)).join('、')||'目前所有食堂皆有評價'}</p></details></div>
+  <div class="card"><h2>我的用餐評價</h2><p class="muted">請選擇本人姓名，僅針對實際吃過的餐點填寫。沿用訂餐的姓名選擇方式，沒有個人密碼；公開內容不顯示姓名，但管理者可在試算表核對。備註會公開，請勿填個資。</p><label for="review-name">本人姓名</label><select id="review-name"><option value="">請選擇本人姓名</option>${NAMES.map(n=>`<option ${ME===n?'selected':''}>${esc(n)}</option>`).join('')}</select><div class="acts"><button class="p" onclick="loadMyReviews($('#review-name').value)">查看我的訂單與評價</button></div><div id="review-mine"></div></div><div id="review-detail"></div>`;
+  if(RM)renderMyReviews();if(RDETAIL)renderRestaurantReviews();lockReviewForm(RBUSY);
+}
+async function loadMyReviews(name,id){
+  if(RBUSY)return toast('正在儲存評價，請稍候');
+  if(!name)return alert('請選擇本人姓名');const seq=++RSEQ,route=ROUTESEQ;
+  try{const data=await quiet('reviewMine',name);if(seq!==RSEQ||route!==ROUTESEQ)return;ME=name;remember('localStorage','yd_me',name);RM=data;RSELECT=id||'';RDRAFT=null;RPENDING=null;renderMyReviews()}
+  catch(e){if(seq===RSEQ&&route===ROUTESEQ)alert(e.message||e)}
+}
+function renderMyReviews(){
+  const selected=RM.orders.find(o=>o.id===RSELECT&&o.eligible);
+  $('#review-mine').innerHTML=`<p class="muted">顯示最近 100 筆訂單；用餐日期已到才開放，請吃完再評價。修改訂單後，舊評價會暫停計分，重新送出評價才恢復。</p>${RM.orders.map(o=>`<div class="review-order"><b>${o.date} · ${esc(o.restaurantName||'食堂待補登')}</b><p>${o.items.map(i=>esc(i.name)+' ×'+i.qty).join('、')}</p>${o.eligible?`<button data-order="${esc(o.id)}" onclick="selectReview(this.dataset.order)">${o.review?(o.review.current?'修改評價':'重新確認評價'):'填寫評價'}</button>${o.review?` <span>${ratingNumber(o.review.score)}${o.review.current?'':'（訂單已異動，暫不計分）'}</span>`:''}`:`<p class="muted">${esc(o.reason)}</p>`}</div>`).join('')||'<p>尚無訂單。</p>'}<div id="review-editor">${selected?reviewForm(selected):''}</div>`;
+}
+function selectReview(id){if(RBUSY)return toast('正在儲存評價，請稍候');RSELECT=id;RDRAFT=null;RPENDING=null;renderMyReviews();$('#review-editor').scrollIntoView({behavior:'smooth',block:'start'})}
+function captureReviewDraft(){const f=$('#rating-form');if(!f||!RM)return;RDRAFT={id:RSELECT,scores:{},notes:{}};RM.metrics.forEach(m=>{RDRAFT.scores[m.key]=Number(f.elements[m.key].value);RDRAFT.notes[m.key]=$('#note-'+m.key).value})}
+function lockReviewForm(disabled){const f=$('#rating-form');if(f)Array.from(f.elements).forEach(e=>e.disabled=disabled)}
+function reviewForm(o){const draft=RDRAFT&&RDRAFT.id===o.id?RDRAFT:o.review;return `<form id="rating-form" onsubmit="event.preventDefault();saveReview()"><h3>${o.date} · ${esc(o.restaurantName)} 用餐評價</h3><p>11 項皆必填；備註選填，每項最多 120 字。星級越高表示越滿意。</p>${RM.metrics.map(m=>`<fieldset class="review-metric"><legend>${esc(m.label)} <span class="muted">（必填）</span></legend><div class="review-stars">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${m.key}" value="${n}" required ${draft&&draft.scores[m.key]===n?'checked':''}><span>${n}★</span></label>`).join('')}</div><label class="muted" for="note-${m.key}">備註（選填）</label><input id="note-${m.key}" maxlength="120" placeholder="${esc(m.hint)}" value="${esc(draft&&draft.notes[m.key]||'')}"></fieldset>`).join('')}<div class="acts"><button id="review-save" class="p" type="submit">儲存評價</button><button type="button" onclick="RSELECT='';RDRAFT=null;RPENDING=null;renderMyReviews()">關閉表單</button></div><p id="review-save-status" role="status"></p></form>`}
+async function saveReview(){
+  if(RBUSY)return;const form=$('#rating-form');if(!form.reportValidity())return;
+  const o=RM.orders.find(o=>o.id===RSELECT),scores={},notes={};RM.metrics.forEach(m=>{scores[m.key]=Number(form.elements[m.key].value);notes[m.key]=$('#note-'+m.key).value.trim()});
+  const body={orderId:o.id,revision:o.review?o.review.revision:'',scores,notes},signature=JSON.stringify(body);
+  if(!RPENDING||RPENDING.signature!==signature)RPENDING={signature,payload:{...body,requestId:'review_'+Date.now()+'_'+Math.random().toString(36).slice(2)}};
+  const route=ROUTESEQ,seq=RSEQ,name=ME;RBUSY=true;lockReviewForm(true);$('#review-save-status').textContent='正在儲存…';
+  try{const data=await quiet('reviewSave',name,RPENDING.payload);if(route!==ROUTESEQ||seq!==RSEQ)return;RM=data;RSELECT='';RDRAFT=null;RPENDING=null;renderMyReviews();toast('評價已儲存');
+    try{const overview=await quiet('reviewOverview');if(route===ROUTESEQ&&seq===RSEQ){RV=overview;renderReviews()}}catch(e){toast('評價已儲存；排行榜請稍後重新整理')}
+  }catch(e){if(route===ROUTESEQ&&seq===RSEQ&&$('#review-save-status'))$('#review-save-status').textContent=(e.message||e)+'；請先確認後再重試。'}
+  finally{RBUSY=false;if(route===ROUTESEQ&&seq===RSEQ)lockReviewForm(false)}
+}
+async function showRestaurantReviews(id){
+  const seq=++RDSEQ,route=ROUTESEQ;try{const data=await quiet('reviewRestaurant',id);if(seq!==RDSEQ||route!==ROUTESEQ)return;RDETAIL=data;renderRestaurantReviews();$('#review-detail').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){if(seq===RDSEQ&&route===ROUTESEQ)alert(e.message||e)}
+}
+function renderRestaurantReviews(){const d=RDETAIL;$('#review-detail').innerHTML=`<div class="card"><h2>${esc(d.restaurant.name)} 評價明細</h2><p>${ratingNumber(d.restaurant.score)} · ${d.restaurant.count} 筆 · ${d.restaurant.reviewerCount} 人</p><div class="review-averages">${d.metrics.map(m=>`<div>${esc(m.label)} <b>${ratingNumber(d.restaurant.averages[m.key])}</b></div>`).join('')}</div><h3>最近 ${d.limit} 筆有效評價</h3>${d.reviews.map(r=>`<details class="review-order"><summary>${r.date} · ${ratingNumber(r.score)}</summary><p>${r.items.map(i=>esc(i.name)+' ×'+i.qty).join('、')}</p>${d.metrics.map(m=>`<p><b>${esc(m.label)} ${r.scores[m.key]}★</b>${r.notes[m.key]?'：'+esc(r.notes[m.key]):''}</p>`).join('')}</details>`).join('')||'<p>尚無評價</p>'}</div>`}
+function reviewBindingHtml(){const rows=AD.orders.filter(o=>!o.restaurantId);return rows.length?`<div class="card"><details><summary>舊訂單補登食堂（${rows.length} 筆）</summary><p>早期訂單未保存食堂。請核對當時實際訂購食堂，逐筆補登後，同事即可評價；不可用目前排程猜測。儲存後不可自行改寫食堂歸屬。</p>${rows.map((o,i)=>`<div class="review-order"><b>${esc(o.employee)} · ${o.items.map(m=>esc(m.name)+' ×'+m.qty).join('、')}</b><select id="bind-rest-${i}"><option value="">請核對後選擇食堂</option>${C.restaurants.map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')}</select><button data-order="${esc(o.id)}" onclick="bindReviewRestaurant(this.dataset.order,${i})">補登此筆食堂</button></div>`).join('')}</details></div>`:''}
+async function bindReviewRestaurant(id,i){const rid=$('#bind-rest-'+i).value,r=C.restaurants.find(r=>r.id===rid);if(!r)return alert('請先選擇食堂');if(!confirm('確認這筆舊訂單實際來自「'+r.name+'」？儲存後不可自行更改。'))return;const seq=++ALOAD,route=ROUTESEQ;const data=await call('adminBindReviewRestaurant',TOK,id,rid);if(seq===ALOAD&&route===ROUTESEQ){AD=data;renderAdmin()}}
+
 async function boot(forceLogin,system){
-  const route=system||routeFromHash(),seq=++ROUTESEQ;ALOAD++;FSEQ++;ESEQ++;clearInterval(timer);setContext(route);
+  const route=system||routeFromHash(),seq=++ROUTESEQ;ALOAD++;FSEQ++;ESEQ++;RSEQ++;RDSEQ++;clearInterval(timer);setContext(route);
   if(route==='home'){renderPortal();return}
   $('#who').innerHTML='';$('#app').innerHTML='<div class="card"><h2>正在載入子系統…</h2></div>';
-  try{await loadConfig();if(seq!==ROUTESEQ)return;if(route==='order')await startOrder(forceLogin,seq);else await startFund(forceLogin,seq)}
+  try{await loadConfig();if(seq!==ROUTESEQ)return;if(route==='order')await startOrder(forceLogin,seq);else if(route==='reviews')await startReviews(seq);else await startFund(forceLogin,seq)}
   catch(e){if(seq===ROUTESEQ)window.showStartupError(e)}
 }
 window.addEventListener('hashchange',()=>boot());
@@ -801,3 +859,4 @@ function initialize(){
 }
 initialize();
 </script></body></html>
+
