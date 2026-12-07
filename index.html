@@ -61,9 +61,10 @@ td input[type=checkbox]{width:22px;height:22px}
 @media(prefers-color-scheme:dark){:root{--bg:#1e1a16;--ink:#f1e6d6;--line:#4a3f33}header{background:#2a231c}.card,.item,.stat,.tabs button,td input{background:#2a231c}input,select,textarea{background:#332a21;color:var(--ink);border-color:#5a4c3d}h2{color:#f0a67f}.muted{color:#c8b8a2}th{background:#332a21}.item.on{background:#23352a}.item.sp{background:#33261c}.why{background:#33261c;color:#f0c58a;border-color:#8a6a3a}.pushbox{border-color:#5a4632}}
 
 .review-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}.review-rank,.review-order{border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:10px 0}.review-metric{min-width:0;border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:14px 0}.review-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 10px}.review-stars label{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.9rem;cursor:pointer;background:#f6f0e4;border-radius:8px;padding:10px 2px}.review-stars input{width:auto;margin:0;accent-color:#397e43}.review-stars label:has(input:checked){background:#d5edd9;color:#215b2c}.review-averages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#rating-form{scroll-margin-top:20px}.review-order select{margin:10px 0}.review-metric input[type=text]{width:100%}
+.menu-edit-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}.menu-date-row{display:flex;gap:6px;margin-bottom:8px}.menu-date-row input{min-width:0;flex:1}.menu-date-row button{flex-shrink:0}.weekly-special-row{border-bottom:1px solid var(--line);padding:14px 0}#weekly-special-editor summary{cursor:pointer;font-weight:700}.menu-edit-item .row{align-items:start}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.04.12</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.04.12：</b>新增評價操作、排行榜及星級說明；新增獨立維護者登入，可管理點餐與共同基金，並重設管理密碼。</li><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.07.13</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.07.13：</b>菜單新增指定日期與暫停供應；預置煬丹食堂 12/7～12/11 每日 100 元特餐，管理員可編輯每週特餐；修正跨日期訂購驗證。</li><li><b>v2026.12.04.12：</b>新增評價操作、排行榜及星級說明；新增獨立維護者登入，可管理點餐與共同基金，並重設管理密碼。</li><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -72,7 +73,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.04.12</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.07.13</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -147,7 +148,10 @@ const ADMIN_HELP={
         '在「菜單品項」修改品名、價格及選填標籤。按「新增品項」增加餐點，不販售的品項可按該列刪除。',
         '有菜單圖片或 PDF 時，按「圖片／PDF 匯入」選檔。辨識後逐項檢查品名、大小份、價格及是否重複，修正後再儲存。',
         '辨識失敗可展開「貼上文字匯入」，一行放一項餐點與價格；按匯入後仍要檢查，再按底部儲存。',
-        '匯入以品名比對：相同品名會更新價格，新品名會新增；匯入不會自動移除原有菜單。',
+        '每週特餐可展開「每週特餐設定」，選該週星期一，填五天品名與價格，套用後再按儲存。空白日期會清除該日指定特餐；其他週及常態品項保留。',
+        '逐項編輯可選每天供應、指定日期或暫停供應，指定日期依用餐日判斷。下週自行新增，無需改程式；不可把特餐標籤當成日期限制。',
+        '匯入後請核對供應日期，日期不明的特餐會暫停供應，補日期後再儲存。相同品名若在同一天重疊，請改名如「香滷雞腿（特餐）」避免價格混淆。',
+        '匯入以品名及指定日期比對：相同品名會更新價格，新品名會新增；匯入不會自動移除原有菜單。',
         '完成後按「儲存」，看到成功訊息，再回訂單管理或同事頁確認。接任時先核對店家電話與最新價格。'
       ],example:'文字匯入範例：\n滷肉便當 80\n三杯雞腿飯,110,招牌',notes:[
         '同名但不同大小或口味的品項，請在品名寫清楚，例如「排骨便當（大）」，避免匯入時被視為同一品項。',
@@ -449,7 +453,7 @@ async function loadEmp(first,saved){
   if(seq!==ESEQ||APP_CONTEXT!=='order')return;ST=state;
   if(!ST) return;
   cacheMeta();if(first)pushBind();
-  const k=ST.date+ST.rest.id+(ST.order?ST.order.id:''),lk=''+ST.weekday+ST.locked+ST.holiday;
+  const k=ST.date+ST.rest.id+(ST.order?ST.order.id:'')+JSON.stringify(ST.rest.menu),lk=''+ST.weekday+ST.locked+ST.holiday;
   if(first||KEY!==k){KEY=k;LK=lk;Q={};(ST.order?ST.order.items:[]).forEach(i=>Q[i.name]=i.qty);renderEmp(true)}
   else if(LK!==lk){LK=lk;renderEmp(true,true)}   /* 截止/開放狀態變了：重畫按鈕，但保留已選的餐點與備註 */
   else renderEmp(false);
@@ -496,9 +500,10 @@ function renderEmp(full,keep){
   <div class="card"><h2>${esc(r.name)}</h2><p class="muted" style="margin:0">${esc(r.note||'')}${r.phone?'｜<a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a>':''}</p>
   <p class="muted" style="margin:6px 0 0">用餐日 ${ST.date}（${wd(ST.date)}）｜截止 <b>${when(ST)}</b></p>
   <div style="margin-top:10px"><label>備註</label><input id="mm" placeholder="例如：不要香菜" value="${esc(ST.order?ST.order.memo:'')}"></div></div>
+  <p class="muted">菜單依上方「用餐日期」顯示；指定日期特餐僅在該日提供。變更用餐日期時會重新載入菜單。</p>
   ${pushHtml()}
   ${why?`<div class="why">🚫 ${esc(why)}</div>`:''}
-  <div class="menu">${r.menu.map((m,i)=>`<div class="item ${m.tag?'sp':''} ${Q[m.name]?'on':''}" id="it${i}"><div><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}<span class="num">$${m.price}</span></div>
+  <div class="menu">${r.menu.map((m,i)=>`<div class="item ${m.tag?'sp':''} ${Q[m.name]?'on':''}" id="it${i}"><div><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}${m.saleMode==='dates'?`<small>限定 ${ST.date}</small>`:''}<span class="num">$${m.price}</span></div>
    <div class="qty"><button class="${dis?'off':''}" aria-disabled="${dis}" onclick="step(${i},-1)">−</button><span id="q${i}">${Q[m.name]||0}</span><button class="${dis?'off':''}" aria-disabled="${dis}" onclick="step(${i},1)">＋</button></div></div>`).join('')||'<p class="muted">此餐廳尚未建立菜單</p>'}</div>
   <div class="bar"><span>訂購總金額</span><strong id="tt">${money(total())}</strong></div>
   <div class="acts"><button class="p ${dis?'off':''}" id="sb" aria-disabled="${dis}" onclick="sub()">${ST.order?'更新訂單':'送出訂單'}</button>${ST.order&&!dis?'<button class="d" onclick="cancel()">取消我的訂單</button>':''}</div>
@@ -564,17 +569,38 @@ function aOrders(){
 async function setDay(id){if(id===C.defaultRest)delete C.schedule[AD.date];else C.schedule[AD.date]=id;await call('adminSaveCfg',TOK,C);loadAdmin(AD.date)}
 async function flag(id,f,v){const o=AD.orders.find(x=>x.id===id);o[f]=v;await call('adminFlag',TOK,id,f,v);renderAdmin()}
 async function delO(id){if(confirm('確定刪除這筆訂單？')){await call('adminDel',TOK,id);loadAdmin()}}
+/* ===== 管理菜單供應日期與每週特餐 ===== */
+let SPECIAL_WEEK='';
+function menuMode(i,mode){const m=rest(RID).menu[i];m.saleMode=mode;if(mode==='dates'&&(!Array.isArray(m.saleDates)||!m.saleDates.length))m.saleDates=[''];renderAdmin()}
+function menuDateEditor(m,i){const mode=m.saleMode||'always';return `<div class="row"><div><label for="menu-mode-${i}">供應方式</label><select id="menu-mode-${i}" onchange="menuMode(${i},this.value)">${[['always','每天供應（常態菜單）'],['dates','指定日期供應（特餐）'],['disabled','暫停供應']].map(([v,t])=>`<option value="${v}" ${mode===v?'selected':''}>${t}</option>`).join('')}</select></div><div>${mode==='dates'?`<label>供應日期（依用餐日，非訂餐操作日）</label>${(m.saleDates||[]).map((d,j)=>`<div class="menu-date-row"><input type="date" aria-label="${esc(m.name)}供應日期${j+1}" value="${esc(d)}" oninput="rest(RID).menu[${i}].saleDates[${j}]=this.value"><button class="d" onclick="rest(RID).menu[${i}].saleDates.splice(${j},1);renderAdmin()">移除日期</button></div>`).join('')}<button onclick="rest(RID).menu[${i}].saleDates.push('');renderAdmin()">＋ 增加供應日</button>`:`<p class="muted">${mode==='disabled'?'同事看不到此品項，可保留資料日後再啟用。':'每天皆可訂，但仍須餐廳排程、供餐日與訂餐截止規則允許。'}</p>`}</div></div>`}
+function specialMonday(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x)}
+function specialDay(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)}
+function weeklySpecialHtml(r){
+  if(!SPECIAL_WEEK)SPECIAL_WEEK=specialMonday(AD.today||ymd(new Date()));
+  return `<div class="card"><details id="weekly-special-editor"><summary>📅 每週特餐設定（管理員下週可自行修改）</summary><p>選該週星期一，填五天的餐點及價格。套用到草稿後，仍須按下方「💾 儲存」才生效。</p><label for="special-week">該週星期一</label><input id="special-week" type="date" value="${SPECIAL_WEEK}" onchange="changeSpecialWeek(this.value)"><div class="acts"><button onclick="changeSpecialWeek(specialDay(SPECIAL_WEEK,-7))">上一週</button><button onclick="changeSpecialWeek(specialDay(SPECIAL_WEEK,7))">下一週</button></div><p class="muted">以下只列指定日期特餐；常態品項請在下方逐項管理。同一天若有多項特餐，請用下方品項編輯。空白表示該日不設定特餐。</p>${[0,1,2,3,4].map(i=>{const d=specialDay(SPECIAL_WEEK,i),items=r.menu.filter(m=>m.saleMode==='dates'&&(m.saleDates||[]).includes(d)),m=items[0];return `<div class="weekly-special-row"><b>${d}（${wd(d)}）</b><div class="row"><div><label for="special-name-${i}">特餐名稱</label><input id="special-name-${i}" placeholder="該日無特餐可留空" value="${esc(m?m.name:'')}"></div><div><label for="special-price-${i}">價格（元）</label><input id="special-price-${i}" type="number" min="1" max="9999" step="1" value="${m?m.price:100}"></div></div>${items.length>1?'<p class="why">這天有多項特餐；套用本表會取代成一項，若要保留多項請改用下方品項編輯。</p>':''}</div>`}).join('')}<p class="muted">套用會取代本週上述五個日期的特餐，其餘日期、常態與停用品項保留。這是完整日期，不會每週自動重複。</p><button class="p" onclick="applySpecialWeek()">套用本週特餐至菜單草稿</button></details></div>`;
+}
+function changeSpecialWeek(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+'T12:00:00').getDay()!==1)return alert('請選擇該週的星期一');SPECIAL_WEEK=date;renderAdmin();$('#weekly-special-editor').open=true}
+function applySpecialWeek(){
+  const rows=[0,1,2,3,4].map(i=>({date:specialDay(SPECIAL_WEEK,i),name:$('#special-name-'+i).value.trim(),price:Number($('#special-price-'+i).value)}));
+  if(rows.some(r=>r.name&&(!Number.isInteger(r.price)||r.price<1||r.price>9999||r.name.length>40)))return alert('特餐名稱限 40 字，價格請填 1～9999 的整數');
+  if(!confirm('將取代 '+SPECIAL_WEEK+' 至 '+specialDay(SPECIAL_WEEK,4)+' 的指定日期特餐（空白日期將清除特餐），套用後仍需按儲存。確認？'))return;
+  const r=rest(RID),dates=rows.map(x=>x.date);
+  r.menu=r.menu.filter(m=>{if(m.saleMode!=='dates')return true;m.saleDates=(m.saleDates||[]).filter(d=>!dates.includes(d));return m.saleDates.length>0});
+  rows.filter(x=>x.name).forEach(x=>r.menu.push({name:x.name,price:x.price,tag:'每日特餐',saleMode:'dates',saleDates:[x.date]}));
+  renderAdmin();$('#weekly-special-editor').open=true;toast('已套用至草稿，請按「💾 儲存」才會生效');
+}
+
 function aMenu(){
   const r=rest(RID);RID=r.id;
   return `<div class="card"><div class="row"><div><label>選擇餐廳</label><select onchange="RID=this.value;renderAdmin()">${C.restaurants.map(x=>`<option value="${x.id}" ${x.id===RID?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
   <div class="acts" style="align-self:end;margin:0"><button onclick="addR()">＋ 新增餐廳</button><button class="d" onclick="delR()">刪除</button></div></div>
   <div class="row" style="margin-top:10px"><div><label>名稱</label><input value="${esc(r.name)}" oninput="rest(RID).name=this.value"></div><div><label>電話</label><input value="${esc(r.phone)}" oninput="rest(RID).phone=this.value"></div></div>
   <label style="margin-top:10px">營業資訊</label><input value="${esc(r.note)}" oninput="rest(RID).note=this.value"></div>
-  <div class="card"><h3>菜單品項</h3>${r.menu.map((m,i)=>`<div class="ed"><input value="${esc(m.name)}" placeholder="品名" oninput="rest(RID).menu[${i}].name=this.value"><input type="number" value="${m.price}" oninput="rest(RID).menu[${i}].price=+this.value||0"><input value="${esc(m.tag)}" placeholder="標籤，如：每日特餐" oninput="rest(RID).menu[${i}].tag=this.value"><button class="d" onclick="rest(RID).menu.splice(${i},1);renderAdmin()">刪除</button></div>`).join('')}
-  <div class="acts"><button onclick="rest(RID).menu.push({name:'新餐點',price:100,tag:''});renderAdmin()">＋ 新增品項</button><button onclick="$('#mf').click()">📷 圖片／PDF 匯入</button><input id="mf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,application/pdf" hidden onchange="importMenu(this)"></div>
+  ${weeklySpecialHtml(r)}<div class="card"><h3>菜單品項</h3><p class="muted">「每日特餐」只是標籤；請另選指定日期，才會限制供應。過期特餐可保留，不會在其他日期顯示。</p>${r.menu.map((m,i)=>`<section class="menu-edit-item"><div class="ed"><input aria-label="品項${i+1}名稱" value="${esc(m.name)}" placeholder="品名" oninput="rest(RID).menu[${i}].name=this.value"><input aria-label="品項${i+1}價格" type="number" value="${m.price}" oninput="rest(RID).menu[${i}].price=+this.value||0"><input value="${esc(m.tag)}" placeholder="標籤，如：每日特餐" oninput="rest(RID).menu[${i}].tag=this.value"><button class="d" onclick="rest(RID).menu.splice(${i},1);renderAdmin()">刪除</button></div>${menuDateEditor(m,i)}</section>`).join('')}
+  <div class="acts"><button onclick="rest(RID).menu.push({name:'新餐點',price:100,tag:'',saleMode:'disabled',saleDates:[]});renderAdmin()">＋ 新增品項</button><button onclick="$('#mf').click()">📷 圖片／PDF 匯入</button><input id="mf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,application/pdf" hidden onchange="importMenu(this)"></div>
   <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">📋 貼上文字匯入（一行一項：品名 價格）</summary><textarea id="mp" rows="6" placeholder="滷肉便當 80&#10;三杯雞腿飯,110,招牌"></textarea><div class="acts"><button class="p" onclick="pasteMenu()">匯入到上方菜單</button></div></details></div>`;
 }
-function mergeMenu(list){const R=rest(RID);let add=0,upd=0;list.forEach(x=>{const e=R.menu.find(m=>m.name===x.name);if(e){e.price=x.price;if(x.tag)e.tag=x.tag;upd++}else{R.menu.push({name:x.name,price:x.price,tag:x.tag||''});add++}});return[add,upd]}
+function mergeMenu(list){const R=rest(RID);let add=0,upd=0;list.forEach(x=>{const e=R.menu.find(m=>m.name===x.name&&(x.saleMode==='dates'?m.saleMode==='dates'&&JSON.stringify(m.saleDates||[])===JSON.stringify(x.saleDates||[]):m.saleMode!=='dates'));if(e){e.price=x.price;if(x.tag)e.tag=x.tag;if(x.saleMode){e.saleMode=x.saleMode;e.saleDates=x.saleDates||[]}upd++}else{R.menu.push({name:x.name,price:x.price,tag:x.tag||'',saleMode:x.saleMode||(String(x.tag||'').includes('特餐')?'disabled':'always'),saleDates:x.saleDates||[]});add++}});return[add,upd]}
 function parseMenuText(t){
   const out=[];let skip=0;
   t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;let n,p,g='';const a=l.split(/[\t,，|]/).map(s=>s.trim());
@@ -599,7 +625,7 @@ async function importMenu(inp){
   }catch(e){return alert('讀取檔案失敗')}
   let r;try{r=await call('adminImportMenu',TOK,b64,mime)}catch(e){return}
   const R=rest(RID),[a,u]=mergeMenu(r.items);if(r.phone&&!R.phone)R.phone=r.phone;if(r.note&&!R.note)R.note=r.note;
-  renderAdmin();alert(`辨識完成：新增 ${a} 項、更新 ${u} 項價格。\n請逐項檢查品名與價格（辨識可能有誤），確認後按「💾 儲存」。`);
+  renderAdmin();alert(`辨識完成：新增 ${a} 項、更新 ${u} 項價格。\n請逐項檢查品名、價格與供應日期（辨識可能有誤，日期不明的特餐會暫停），確認後按「💾 儲存」。`);
 }
 function addR(){const n=prompt('新餐廳名稱');if(!n)return;const r={id:'r'+Date.now().toString(36),name:n,phone:'',note:'',times:[],menu:[]};C.restaurants.push(r);RID=r.id;renderAdmin()}
 function delR(){if(C.restaurants.length<2)return alert('至少保留一家餐廳');if(!confirm('刪除此餐廳及菜單？'))return;const id=RID;C.restaurants=C.restaurants.filter(r=>r.id!==id);if(C.defaultRest===id)C.defaultRest=C.restaurants[0].id;Object.keys(C.schedule).forEach(d=>{if(C.schedule[d]===id)delete C.schedule[d]});RID=C.restaurants[0].id;renderAdmin()}
@@ -865,4 +891,3 @@ function initialize(){
 }
 initialize();
 </script></body></html>
-
