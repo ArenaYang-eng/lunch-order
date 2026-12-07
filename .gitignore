@@ -1,0 +1,80 @@
+# 工務科庶務系統：放在專案根目錄（與 index.html、.git 同一層）
+# .gitignore 不會停止追蹤已提交檔案，也不會刪除 Git 歷史。
+
+# Apps Script 後端含真實員工名單；先留在本機維護。
+# 日後需要公開後端，請先移除個資／敏感設定，再調整這項規則。
+/gas/
+
+# Cloudflare 本機部署設定（可能含聯絡信箱、帳號及部署識別資料）
+# worker.js 與去識別化的 wrangler.example.toml 仍可上傳。
+/worker/wrangler.toml
+/worker/wrangler.json
+/worker/wrangler.jsonc
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# 環境變數、秘密設定、登入憑證及私鑰
+.env
+.env.*
+!.env.example
+!.env.sample
+.clasprc.json
+.clasp.json
+credentials.json
+credentials.*.json
+client_secret*.json
+service-account*.json
+service_account*.json
+secrets.json
+secrets.*.json
+config.local.js
+config.private.js
+*.local.json
+vapid-keys*.json
+vapid-keys*.txt
+*.secret
+*.secret.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 私人資料、附件、訂單／基金匯出及本機備份
+/private/
+/data/
+/exports/
+/backups/
+/attachments/
+/screenshots/
+/outputs/
+*.csv
+*.xlsx
+*.xls
+*.ods
+*.zip
+*.7z
+*.bak
+*.tmp
+*~
+
+# 套件、執行記錄與測試產物；保留測試程式和套件鎖定檔
+node_modules/
+*.log
+/tests/last-run.txt
+/tests/*-last-run.txt
+test-results/
+playwright-report/
+coverage/
+
+# 編輯器與作業系統的個人設定
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 刻意保留以下網站檔案，GitHub Pages 需要它們：
+# index.html、config.js、sw.js、manifest.webmanifest、icon-192.png、icon-512.png
+# config.js 只能放公開 API 網址與 VAPID 公鑰，不可放 Gemini 金鑰、管理密碼或私鑰。
