@@ -62,9 +62,11 @@ td input[type=checkbox]{width:22px;height:22px}
 
 .review-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}.review-rank,.review-order{border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:10px 0}.review-metric{min-width:0;border:1px solid #e6d7c0;border-radius:12px;padding:12px;margin:14px 0}.review-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:6px 0 10px}.review-stars label{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.9rem;cursor:pointer;background:#f6f0e4;border-radius:8px;padding:10px 2px}.review-stars input{width:auto;margin:0;accent-color:#397e43}.review-stars label:has(input:checked){background:#d5edd9;color:#215b2c}.review-averages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}#rating-form{scroll-margin-top:20px}.review-order select{margin:10px 0}.review-metric input[type=text]{width:100%}
 .menu-edit-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}.menu-date-row{display:flex;gap:6px;margin-bottom:8px}.menu-date-row input{min-width:0;flex:1}.menu-date-row button{flex-shrink:0}.weekly-special-row{border-bottom:1px solid var(--line);padding:14px 0}#weekly-special-editor summary{cursor:pointer;font-weight:700}.menu-edit-item .row{align-items:start}
+
+.choice-item{display:block!important}.choice-heading{display:flex;justify-content:space-between;gap:8px}.choice-field{border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0;min-width:0}.choice-options{display:flex;gap:8px;flex-wrap:wrap}.choice-options label{display:flex;align-items:center;gap:6px;background:#f4efdf;border-radius:8px;padding:10px;margin:0;cursor:pointer}.choice-options input{width:auto;margin:0;accent-color:var(--green)}.choice-item>button{width:100%}.choice-cart-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}.choice-cart-row>div:first-child{flex:1;min-width:160px}.choice-cart-row p{margin:6px 0}.menu-choice-settings{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.menu-choice-settings summary{cursor:pointer;font-weight:700;margin-bottom:12px}.menu-choice-settings label{margin-top:10px}
 </style></head><body>
 <header><div><h1 id="page-title">工務科庶務系統</h1><small id="rn">科室日常事務服務入口</small></div><div style="display:flex;align-items:center;gap:8px"><button id="home-nav" class="hide" onclick="showHome()">總首頁</button><button id="subsystem-home" class="hide" onclick="showSubsystemHome()">子系統首頁</button><div id="who"></div></div></header>
-<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.07.15</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.07.15：</b>統一訂單欄位定義，按送單資料實際欄數寫入，修正 11 欄資料寫入 9 欄範圍的錯誤。</li><li><b>v2026.12.07.14：</b>預置特餐改為初始化函式內定義，移除 WEEK_SPECIALS13 全域依賴，修正相關載入失敗。</li><li><b>v2026.12.07.13：</b>菜單新增指定日期與暫停供應；預置煬丹食堂 12/7～12/11 每日 100 元特餐，管理員可編輯每週特餐；修正跨日期訂購驗證。</li><li><b>v2026.12.04.12：</b>新增評價操作、排行榜及星級說明；新增獨立維護者登入，可管理點餐與共同基金，並重設管理密碼。</li><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
+<div class="release" id="release-panel"><span id="app-version">版本 v2026.12.08.17</span><details id="release-notes"><summary>查看更新內容</summary><ul><li><b>v2026.12.08.17：</b>訂單管理新增依用餐日下載領餐確認表 PDF，列出姓名、餐點搭配、份數及領取勾選欄，方便列印核對。</li><li><b>v2026.12.08.16：</b>新增通用 N 選 K 自選餐點，不同搭配可分別訂購與彙總；特殊規格依店家菜單辨識，管理者核對後才開放，提供鄧記雙拼飯五選二辨識範例。</li><li><b>v2026.12.07.15：</b>統一訂單欄位定義，按送單資料實際欄數寫入，修正 11 欄資料寫入 9 欄範圍的錯誤。</li><li><b>v2026.12.07.14：</b>預置特餐改為初始化函式內定義，移除 WEEK_SPECIALS13 全域依賴，修正相關載入失敗。</li><li><b>v2026.12.07.13：</b>菜單新增指定日期與暫停供應；預置煬丹食堂 12/7～12/11 每日 100 元特餐，管理員可編輯每週特餐；修正跨日期訂購驗證。</li><li><b>v2026.12.04.12：</b>新增評價操作、排行榜及星級說明；新增獨立維護者登入，可管理點餐與共同基金，並重設管理密碼。</li><li><b>v2026.12.04.11：</b>新增食堂 11 項星級評價、各項平均、評價明細與排行榜；新訂單保存食堂，舊訂單可由管理者核對補登。</li><li><b>v2026.12.03.10：</b>點餐六個管理頁及共同基金三個管理頁新增收合式操作與交接說明；修正舊版 Email 提醒文案。</li><li><b>v2026.12.03.9：</b>共同基金首頁免登入公開雙月應收，可依姓名快速查詢；管理者分月登錄、合計收款，另管理收支及公開首頁期別。</li><li><b>v2026.12.03.8：</b>精簡手機訂餐管理，移除複製給餐廳與訂單 CSV 匯出；訂購彙總顯示餐廳、用餐日期與撥打餐廳按鈕。</li><li><b>v2026.12.02.7：</b>移除取餐時間；新增清楚的用餐日期選擇，今天截止後預設顯示仍可訂餐的下一個供餐日，保留各日截止限制。</li><li><b>v2026.12.02.6：</b>限制菜單辨識後端每次連線時間，避免超過前端等待時間；錯誤及執行記錄加入模型、HTTP 狀態、耗時與查詢編號。</li><li><b>v2026.12.02.5：</b>菜單圖片辨識遇到服務暫時忙碌時自動重試，最多 3 次；延長辨識等待時間，並提供中文錯誤提示。</li><li><b>v2026.12.02.4：</b>更名為工務科庶務系統；總首頁依功能分為點餐系統、共同基金系統，登入與使用說明移至各子系統。推播直接開啟點餐入口。</li><li><b>v2026.12.02.3：</b>新增共同基金收支，基金管理者獨立登入；按月份及姓名登錄應收、分次收款、其他收入及支出，查看未收款與結餘，可匯出 CSV。基金名單與帳目分開保存。</li><li><b>v2026.12.02.2：</b>修正 Apps Script 空白頁、外部設定檔載入與瀏覽器儲存限制問題。</li><li><b>v2026.12.02.1：</b>修正訂單日期讀寫，管理端可依用餐日切換並查看各日訂單筆數。</li></ul></details></div>
 <div id="load" class="load hide">處理中…</div>
 <main class="wrap" id="app"><div class="card"><h2>正在載入庶務系統…</h2><p class="muted">請稍候。</p></div></main>
 <script>
@@ -73,7 +75,7 @@ window.showStartupError=function(error){
   var app=document.getElementById('app'),load=document.getElementById('load');
   if(load)load.classList.add('hide');
   if(!app)return;
-  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.07.15</p></div>';
+  app.innerHTML='<div class="card"><h2>系統載入失敗</h2><p id="startup-error" role="alert" style="white-space:pre-wrap"></p><p class="muted">請將上方錯誤文字提供給維護人員。若剛更新程式，請確認 Index 已完整貼上，並已部署新版本。</p><div class="acts"><button onclick="location.reload()">重新載入</button><button onclick="showHome()">返回總首頁</button></div><p class="muted">頁面版本：2026.12.08.17</p></div>';
   document.getElementById('startup-error').textContent=String(error&&error.message||error||'未知錯誤');
 };
 window.addEventListener('error',function(e){if(e.message)window.showStartupError(e.error||e.message)});
@@ -95,8 +97,8 @@ function remember(kind,key,value){
 }
 function deadline(p,fn){
   return new Promise((ok,no)=>{
-    const menu=fn==='adminImportMenu';
-    const tm=setTimeout(()=>no(new Error(menu?'菜單辨識超過 120 秒未回應，請稍候再試，或改用「貼上文字匯入」。':fn==='submitOrder'||fn==='reviewSave'||fn==='adminBindReviewRestaurant'||/^fund(Save|Add|Void|Remove|Change)/.test(fn)?'等待寫入回應逾時，資料可能已儲存。請重新整理核對，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),menu?120000:45000);
+    const menu=fn==='adminImportMenu',pdf=fn==='adminPickupPdf';
+    const tm=setTimeout(()=>no(new Error(pdf?'領餐 PDF 產生超過 90 秒，請稍候重新下載。':menu?'菜單辨識超過 120 秒未回應，請稍候再試，或改用「貼上文字匯入」。':fn==='submitOrder'||fn==='reviewSave'||fn==='adminBindReviewRestaurant'||/^fund(Save|Add|Void|Remove|Change)/.test(fn)?'等待寫入回應逾時，資料可能已儲存。請重新整理核對，勿連續重送。':'伺服器超過 45 秒未回應，請重新載入；若持續發生，請確認 Apps Script 已部署新版本及執行權限。')),menu?120000:pdf?90000:45000);
     Promise.resolve(p).then(v=>{clearTimeout(tm);ok(v)},e=>{clearTimeout(tm);no(e)});
   });
 }
@@ -131,6 +133,7 @@ const ADMIN_HELP={
         '截止後核對「向餐廳訂購彙總」的各餐點份數、總份數及總金額，點「撥打餐廳」或依電話自行撥號向餐廳訂購。',
         '餐廳確認收單後，在對應同事的訂單勾「已訂」。這代表已向餐廳下訂，該同事之後不能自行修改或取消；按鈕本身不會替你向餐廳送單。',
         '「食堂評價與排行榜」可查看 11 項平均與樣本數。新訂單會記錄食堂；舊訂單須展開「舊訂單補登食堂」，核對實際食堂後逐筆補登，不可依目前排程猜測。',
+        '便當送到後，按「下載領餐確認表 PDF」，開啟下載檔並以 A4 直式列印；請同事核對姓名、餐點搭配及份數，整筆領齊才勾選，代領請註記。表內是下載當下的最新訂單，訂單異動後重新下載。紙本勾選獨立管理，不會更新已訂或已收。',
         '實際收到餐費後再勾「已收」。上方已收款金額會同步更新；這與是否已向餐廳下訂是兩件事。',
         '誤勾可取消勾選；確定要移除一筆訂單時才按「刪除」並確認，刪除後再核對日期、彙總及筆數。',
         '換管理者時，交接尚未向餐廳訂購的日期、未收款對象與已協調的特殊備註，接任者先按重新整理核對。'
@@ -148,6 +151,9 @@ const ADMIN_HELP={
         '在「菜單品項」修改品名、價格及選填標籤。按「新增品項」增加餐點，不販售的品項可按該列刪除。',
         '有菜單圖片或 PDF 時，按「圖片／PDF 匯入」選檔。辨識後逐項檢查品名、大小份、價格及是否重複，修正後再儲存。',
         '辨識失敗可展開「貼上文字匯入」，一行放一項餐點與價格；按匯入後仍要檢查，再按底部儲存。',
+        '自選搭配只在店家菜單有任選規則時啟用：上傳圖片／PDF 辨識後，核對「店家自選規格」的主菜及幾選幾，按「已核對店家菜單，確認此規格」，再儲存才開放訂購。',
+        '規格由店家決定，管理者只核對辨識結果，不自行制定幾選幾。店家改菜單時重新辨識；無法確認的特殊餐點先暫停，再向店家或維護者確認。一般餐點不增加操作步驟。',
+        '同一人可訂不同搭配，訂單明細及向餐廳彙總會列出完整主菜組合；每份組合固定單價，不是各選項加價。',
         '每週特餐可展開「每週特餐設定」，選該週星期一，填五天品名與價格，套用後再按儲存。空白日期會清除該日指定特餐；其他週及常態品項保留。',
         '逐項編輯可選每天供應、指定日期或暫停供應，指定日期依用餐日判斷。下週自行新增，無需改程式；不可把特餐標籤當成日期限制。',
         '匯入後請核對供應日期，日期不明的特餐會暫停供應，補日期後再儲存。相同品名若在同一天重疊，請改名如「香滷雞腿（特餐）」避免價格混淆。',
@@ -317,7 +323,7 @@ function guide(){
   const c=esc(INIT.cutoff||'09:50'),r=esc(INIT.remind||'09:20'),L=INIT.lead||0;
   const cut=L?`要在用餐日的前 ${L} 個供餐日 <b>${c}</b> 前訂好（例如：週五 ${c} 前要訂下週一的餐）`:`每天 <b>${c}</b> 截止`;
   return `<div class="card guide"><h3>📖 使用說明</h3>
-  <ol><li>選擇自己的姓名，按「進入訂餐」</li><li>先在「選擇用餐日期」選今天或下一個供餐日</li><li>用 ＋／− 選好餐點份數，有需要可填備註</li><li>按「送出訂單」，畫面顯示「已訂餐」就完成了</li><li>截止前想改內容，直接重新送出即可（會覆蓋原訂單），也可以取消</li></ol>
+  <ol><li>選擇自己的姓名，按「進入訂餐」</li><li>先在「選擇用餐日期」選今天或下一個供餐日</li><li>用 ＋／− 選好餐點份數，有需要可填備註</li><li>若餐點需要自選主菜，先選滿指定數量，按「加入這組搭配」，可加入不同搭配並各自調整份數</li><li>按「送出訂單」，畫面顯示「已訂餐」就完成了</li><li>截止前想改內容，直接重新送出即可（會覆蓋原訂單），也可以取消</li></ol>
   <h3>⚠️ 提醒事項</h3>
   <ul><li>⏰ ${cut}，<b>超過時間系統無法下訂、修改或取消</b>，需要補訂請聯絡管理員</li><li>週末與設定的休息日不供餐；預訂日期會自動略過這些日期</li><li>管理員向餐廳訂餐後，就無法自行修改或取消，請直接聯絡管理員</li><li>每人每個用餐日一筆訂單，送出前請確認用餐日期與金額</li></ul>
   ${CFG.vapid&&!GAS?`<details><summary>🔔 想收到手機／電腦的訂餐提醒？</summary><ul><li><b>iPhone／iPad</b>：用 Safari 開啟本頁 → 點分享 →「加入主畫面」→ 之後從主畫面圖示開啟，進入訂餐頁按「開啟提醒」（需 iOS 16.4 以上）</li><li><b>Android／電腦</b>：用 Chrome 或 Edge 進入訂餐頁，按「開啟提醒」並允許通知</li><li>截止當天 ${r} 之後還沒訂餐才會通知；已訂餐就不會打擾你</li></ul></details>`:''}</div>`;
@@ -444,7 +450,7 @@ function renderFundPublicRows(){
 }
 function loginEmp(){const n=$('#ln').value;if(!n)return alert('請先選擇姓名');ME=n;DT='';remember('localStorage','yd_me',n);remember('sessionStorage','yd_role','employee');loadEmp(true)}
 async function loginAdmin(){TOK=await call('adminLogin',$('#lp').value,$('#lrole').value);remember('sessionStorage','yd_tok',TOK);remember('sessionStorage','yd_role','lunch');await loadAdmin()}
-function logout(){ALOAD++;ESEQ++;AD=null;C=null;ME='';DT='';TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');openSystem('order',true)}
+function logout(){ALOAD++;ESEQ++;AD=null;C=null;ME='';DT='';CQ=[];TOK='';remember('localStorage','yd_me',null);remember('sessionStorage','yd_tok',null);remember('sessionStorage','yd_role','home');openSystem('order',true)}
 
 /* ===== 訂閱端 ===== */
 async function loadEmp(first,saved){
@@ -454,7 +460,7 @@ async function loadEmp(first,saved){
   if(!ST) return;
   cacheMeta();if(first)pushBind();
   const k=ST.date+ST.rest.id+(ST.order?ST.order.id:'')+JSON.stringify(ST.rest.menu),lk=''+ST.weekday+ST.locked+ST.holiday;
-  if(first||KEY!==k){KEY=k;LK=lk;Q={};(ST.order?ST.order.items:[]).forEach(i=>Q[i.name]=i.qty);renderEmp(true)}
+  if(first||KEY!==k){KEY=k;LK=lk;restoreChoiceBasket();renderEmp(true)}
   else if(LK!==lk){LK=lk;renderEmp(true,true)}   /* 截止/開放狀態變了：重畫按鈕，但保留已選的餐點與備註 */
   else renderEmp(false);
   clearInterval(timer);timer=setInterval(()=>{if(APP_CONTEXT==='order')loadEmp(false).catch(()=>{})},60000);
@@ -503,8 +509,9 @@ function renderEmp(full,keep){
   <p class="muted">菜單依上方「用餐日期」顯示；指定日期特餐僅在該日提供。變更用餐日期時會重新載入菜單。</p>
   ${pushHtml()}
   ${why?`<div class="why">🚫 ${esc(why)}</div>`:''}
-  <div class="menu">${r.menu.map((m,i)=>`<div class="item ${m.tag?'sp':''} ${Q[m.name]?'on':''}" id="it${i}"><div><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}${m.saleMode==='dates'?`<small>限定 ${ST.date}</small>`:''}<span class="num">$${m.price}</span></div>
+  <div class="menu">${r.menu.map((m,i)=>m.choice?choiceMenuHtml(m,i,dis):`<div class="item ${m.tag?'sp':''} ${Q[m.name]?'on':''}" id="it${i}"><div><b>${esc(m.name)}</b>${m.tag?`<small>${esc(m.tag)}</small>`:''}${m.saleMode==='dates'?`<small>限定 ${ST.date}</small>`:''}<span class="num">$${m.price}</span></div>
    <div class="qty"><button class="${dis?'off':''}" aria-disabled="${dis}" onclick="step(${i},-1)">−</button><span id="q${i}">${Q[m.name]||0}</span><button class="${dis?'off':''}" aria-disabled="${dis}" onclick="step(${i},1)">＋</button></div></div>`).join('')||'<p class="muted">此餐廳尚未建立菜單</p>'}</div>
+  <div id="choice-cart">${choiceCartHtml()}</div>
   <div class="bar"><span>訂購總金額</span><strong id="tt">${money(total())}</strong></div>
   <div class="acts"><button class="p ${dis?'off':''}" id="sb" aria-disabled="${dis}" onclick="sub()">${ST.order?'更新訂單':'送出訂單'}</button>${ST.order&&!dis?'<button class="d" onclick="cancel()">取消我的訂單</button>':''}</div>
   ${why?`<p class="why" style="margin:10px 0 0">🚫 ${esc(why)}</p>`:''}
@@ -512,18 +519,69 @@ function renderEmp(full,keep){
   if(keep)$('#mm').value=km;
   notifyMaybe();
 }
-const total=()=>ST.rest.menu.reduce((s,m)=>s+(Q[m.name]||0)*m.price,0);
+const total=()=>ST.rest.menu.reduce((s,m)=>s+(!m.choice?(Q[m.name]||0)*m.price:0),0)+CQ.reduce((sum,item)=>{const m=ST.rest.menu.find(m=>m.name===item.name);return sum+item.qty*(m?m.price:item.price||0)},0);
 function step(i,d){if(off())return toast(reason());const m=ST.rest.menu[i];Q[m.name]=Math.max(0,Math.min(99,(Q[m.name]||0)+d));$('#q'+i).textContent=Q[m.name];$('#it'+i).classList.toggle('on',Q[m.name]>0);$('#tt').textContent=money(total())}
 function myOrder(){const o=ST.order;return o?`<div class="card" style="margin-top:12px"><h3>你${dl(ST)}的訂單</h3><div class="muted">${o.items.map(i=>`${esc(i.name)} ×${i.qty} <span class="num">$${i.qty*i.price}</span>`).join('<br>')}</div><p style="margin:8px 0 0">總計 <b class="num">${money(o.total)}</b></p><p class="muted" style="margin:4px 0 0">狀態：${o.paid?'已收款':o.ordered?'已向餐廳訂餐':'待管理員彙整'}</p><button data-order="${esc(o.id)}" onclick="openReviews(this.dataset.order)">查看／填寫用餐評價</button></div>`:''}
 async function sub(){
   if(off())return toast(reason());
-  const items=Object.entries(Q).filter(e=>e[1]>0).map(e=>({name:e[0],qty:e[1]}));
+  if(CQ.length&&(!ST.capabilities||ST.capabilities.menuChoices!==1))return alert('後端尚未支援自選餐點，請維護者更新 Apps Script 並部署新版本。');
+  if(CQ.some(item=>!choiceVariantValid(item)))return alert('有自選搭配設定已異動，請移除並重新選擇後再送出。');
+  const items=Object.entries(Q).filter(e=>e[1]>0).map(e=>({name:e[0],qty:e[1]})).concat(CQ.filter(item=>item.qty>0).map(item=>({name:item.name,choices:item.choices,qty:item.qty})));
   if(!items.length)return alert('請至少選擇一項餐點');
   const date=ST.date,saved=await call('submitOrder',ME,items,'',$('#mm').value.trim(),date);
   if(!saved||!saved.order||saved.date!==date)return alert('無法確認訂單，請重新載入查看，勿連續重送；若仍未顯示請聯絡管理員');
   DT=date;KEY='';await loadEmp(true,saved);alert(date+' 訂單已送出！');
 }
 async function cancel(){if(!confirm('確定取消'+dl(ST)+'的訂單？'))return;ST=await call('cancelOrder',ME,ST.date);KEY='';await loadEmp(true)}
+
+/* ===== 自選搭配：同品項可加入多組不同選項 ===== */
+let CQ=[];
+function choiceSignature(item){return JSON.stringify([item.name,item.choices])}
+function restoreChoiceBasket(){
+  Q={};CQ=[];
+  (ST.order?ST.order.items:[]).forEach(item=>{
+    const name=item.baseName||item.name,m=ST.rest.menu.find(x=>x.name===name);
+    if(item.baseName&&Array.isArray(item.choices)||m&&m.choice)CQ.push({name,choices:Array.isArray(item.choices)?item.choices.slice():[],qty:item.qty,price:item.price});
+    else Q[item.name]=item.qty;
+  });
+}
+function choiceMenuHtml(m,i,dis){const c=m.choice;return `<div class="item choice-item ${m.tag?'sp':''}" id="it${i}"><div class="choice-heading"><b>${esc(m.name)}</b><span class="num">$${m.price}</span></div>${m.tag?`<small>${esc(m.tag)}</small>`:''}${m.saleMode==='dates'?`<small>限定 ${ST.date}</small>`:''}<fieldset class="choice-field"><legend>${esc(c.label)}：${c.options.length} 選 ${c.count}（不可重複）</legend><div class="choice-options">${c.options.map((name,j)=>`<label><input type="checkbox" value="${j}" ${dis?'disabled':''} onchange="choiceToggled(${i})">${esc(name)}</label>`).join('')}</div><p id="choice-count-${i}" class="muted" role="status">已選 0／${c.count}</p></fieldset><button id="choice-add-${i}" class="p" disabled onclick="addChoiceVariant(${i})">選滿 ${c.count} 種後加入搭配</button></div>`}
+function choiceToggled(i){
+  const m=ST.rest.menu[i],inputs=Array.from($('#it'+i).querySelectorAll('input[type=checkbox]')),count=inputs.filter(e=>e.checked).length;
+  inputs.forEach(e=>e.disabled=off()||!e.checked&&count>=m.choice.count);
+  $('#choice-count-'+i).textContent='已選 '+count+'／'+m.choice.count;
+  $('#choice-add-'+i).disabled=off()||count!==m.choice.count;
+  $('#choice-add-'+i).textContent=count===m.choice.count?'＋ 加入這組搭配（1 份）':'選滿 '+m.choice.count+' 種後加入搭配';
+}
+function addChoiceVariant(i){
+  if(off())return toast(reason());
+  if(!ST.capabilities||ST.capabilities.menuChoices!==1)return alert('目前連線的 Apps Script 尚未支援自選餐點，請維護者完整更新後端並部署新版本。');
+  const m=ST.rest.menu[i],inputs=Array.from($('#it'+i).querySelectorAll('input[type=checkbox]')),choices=inputs.filter(e=>e.checked).map(e=>m.choice.options[Number(e.value)]);
+  if(choices.length!==m.choice.count)return alert('請選滿 '+m.choice.count+' 種不同的'+m.choice.label);
+  const next={name:m.name,choices,qty:1,price:m.price},found=CQ.find(x=>choiceSignature(x)===choiceSignature(next));
+  if(found){if(found.qty>=99)return alert('同一搭配最多 99 份');found.qty++}else CQ.push(next);
+  renderChoiceCart();toast('已加入搭配，請記得送出訂單');
+}
+function choiceVariantValid(item){
+  const m=ST.rest.menu.find(m=>m.name===item.name);
+  return m&&m.choice&&item.choices.length===m.choice.count&&new Set(item.choices).size===item.choices.length&&item.choices.every(o=>m.choice.options.includes(o));
+}
+function choiceCartHtml(){return CQ.length?`<div class="card choice-cart"><h3>已加入的自選搭配</h3><p class="muted">每列是一組搭配，可分別調整份數。不同搭配分列，同搭配再次加入會合併。最後仍須按「送出／更新訂單」。</p>${CQ.map((item,j)=>{const valid=choiceVariantValid(item),m=ST.rest.menu.find(m=>m.name===item.name),price=m?m.price:item.price;return `<div class="choice-cart-row"><div><b>${esc(item.name)}</b><p>${item.choices.map(esc).join('＋')||'尚未選擇項目'}</p><span class="num">${money(price)}／份</span>${valid?'':'<p class="why">此搭配設定已異動或不再供應，請移除並重新選擇。</p>'}</div><div class="qty"><button ${off()?'disabled':''} onclick="choiceStep(${j},-1)">−</button><span>${item.qty}</span><button ${off()?'disabled':''} onclick="choiceStep(${j},1)">＋</button></div><button class="d" ${off()?'disabled':''} onclick="choiceRemove(${j})">移除此搭配</button></div>`}).join('')}</div>`:''}
+function renderChoiceCart(){const el=$('#choice-cart');if(el)el.innerHTML=choiceCartHtml();const price=$('#tt');if(price)price.textContent=money(total())}
+function choiceStep(j,delta){if(off())return toast(reason());CQ[j].qty=Math.max(0,Math.min(99,CQ[j].qty+delta));if(!CQ[j].qty)CQ.splice(j,1);renderChoiceCart()}
+function choiceRemove(j){if(off())return toast(reason());CQ.splice(j,1);renderChoiceCart()}
+function menuChoiceEditor(m,i){
+  const c=m.choice;
+  if(!c&&!m.choiceIssue)return '';
+  if(!c)return '<div class="menu-choice-settings why"><b>特殊規格待確認：暫停訂購</b><p>菜單可能有任選或拼盤規則，但本次未完整辨識。請重新掃描含規格的小字或向店家確認，再由維護者協助處理，避免用一般餐點送單。</p></div>';
+  return `<details class="menu-choice-settings" open><summary>店家自選規格：${c.options.length} 選 ${c.count}</summary><p><b>${esc(c.label)}：必須選 ${c.count} 種，不可重複。</b></p><p>${c.options.map(esc).join('、')}</p><p class="muted">規則以店家菜單為準，管理者只核對辨識結果。店家變更主菜或選擇數量時，重新上傳最新菜單，不在此自行改規格。</p>${m.choiceIssue?'<p class="why">本次掃描未完整確認特殊規格，暫停訂購。請重新辨識最新菜單，或請維護者依店家公告處理。</p>':m.choiceConfirmed?`<p class="chip g">已核對店家規格</p><button onclick="revokeChoiceSpec(${i})">撤回確認，暫停此自選餐點</button>`:`<p class="why">尚未核對，未開放同事訂購。</p><button class="p" onclick="confirmChoiceSpec(${i})">已核對店家菜單，確認此規格</button>`}</details>`;
+}
+function confirmChoiceSpec(i){
+  const m=rest(RID).menu[i],c=m.choice;if(!c||m.choiceIssue)return;
+  if(!confirm('請確認店家菜單確實為「'+m.name+'」，'+c.options.length+' 選 '+c.count+'：'+c.options.join('、')+'。此操作僅核對店家規則；確認後仍須按儲存。'))return;
+  m.choiceConfirmed=true;renderAdmin();toast('已核對規格，請按儲存才開放訂購');
+}
+function revokeChoiceSpec(i){rest(RID).menu[i].choiceConfirmed=false;renderAdmin();toast('已撤回確認，請按儲存使暫停生效')}
 
 /* ===== 管理端 ===== */
 async function loadAdmin(date){
@@ -551,7 +609,7 @@ const rest=id=>C.restaurants.find(r=>r.id===id)||C.restaurants[0];
 function aOrders(){
   const o=AD.orders.slice().sort((a,b)=>a.employee.localeCompare(b.employee,'zh-Hant')),R=rest(AD.restId);
   const qty=o.reduce((s,x)=>s+x.items.reduce((t,i)=>t+i.qty,0),0),amt=o.reduce((s,x)=>s+x.total,0),paid=o.filter(x=>x.paid).reduce((s,x)=>s+x.total,0);
-  const ty={};o.forEach(x=>x.items.forEach(i=>{(ty[i.name]=ty[i.name]||{p:i.price,q:0}).q+=i.qty}));
+  const ty=Object.create(null);o.forEach(x=>x.items.forEach(i=>{const key=JSON.stringify([i.name,i.price]);(ty[key]=ty[key]||{name:i.name,p:i.price,q:0}).q+=i.qty}));
   const miss=AD.cfg.employees.filter(e=>!o.some(x=>x.employee===e.name));
   return `<div class="card"><div class="row"><div><label>訂單日期</label><input type="date" value="${AD.date}" onchange="loadAdmin(this.value)"></div>
    <div><label>當日餐廳（可臨時更換）</label><select onchange="setDay(this.value)">${C.restaurants.map(r=>`<option value="${r.id}" ${r.id===R.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div></div>
@@ -560,13 +618,31 @@ function aOrders(){
    <p id="admin-sync" class="muted">目前顯示用餐日 ${AD.date} 的訂單，每 30 秒更新；其他用餐日請按上方日期查看。</p>
    <div class="acts"><button onclick="loadAdmin()">🔄 重新整理</button></div></div>
   <div class="stats"><div class="stat"><span>訂單</span><strong>${o.length} 筆</strong></div><div class="stat"><span>總份數</span><strong>${qty} 份</strong></div><div class="stat"><span>總金額</span><strong>${money(amt)}</strong></div><div class="stat"><span>已收款</span><strong>${money(paid)}</strong></div></div>
-  <div class="acts"><button onclick="openReviews()">⭐ 查看食堂評價與排行榜</button></div>${reviewBindingHtml()}<div class="card" id="restaurant-summary"><h3>向餐廳訂購彙總</h3><div class="restaurant-contact"><p>${esc(R.name)}<br><span class="muted">用餐日 ${AD.date}（${wd(AD.date)}）</span></p>${R.phone?`<a class="call-restaurant" href="tel:${esc(R.phone)}">📞 撥打餐廳 ${esc(R.phone)}</a>`:''}</div>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(n)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
-  <div class="card"><h3>訂單明細</h3><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
+  <div class="acts"><button onclick="openReviews()">⭐ 查看食堂評價與排行榜</button></div>${reviewBindingHtml()}<div class="card" id="restaurant-summary"><h3>向餐廳訂購彙總</h3><div class="restaurant-contact"><p>${esc(R.name)}<br><span class="muted">用餐日 ${AD.date}（${wd(AD.date)}）</span></p>${R.phone?`<a class="call-restaurant" href="tel:${esc(R.phone)}">📞 撥打餐廳 ${esc(R.phone)}</a>`:''}</div>${Object.keys(ty).length?`<div class="tw"><table><tr><th>餐點</th><th>單價</th><th>數量</th><th>小計</th></tr>${Object.entries(ty).sort((a,b)=>b[1].q-a[1].q).map(([n,t])=>`<tr><td>${esc(t.name)}</td><td>$${t.p}</td><td><b>${t.q}</b></td><td class="num">${money(t.p*t.q)}</td></tr>`).join('')}<tr><th>合計</th><th></th><th>${qty}</th><th class="num">${money(amt)}</th></tr></table></div>`:'<p class="muted">尚無資料</p>'}</div>
+  <div class="card"><h3>訂單明細</h3><div class="acts"><button class="pickup-pdf" onclick="downloadPickupPdf()" ${!o.length||PICKUP_BUSY?'disabled':''}>${PICKUP_BUSY?'PDF 產生中…':'📄 下載領餐確認表 PDF'}</button></div><p class="muted">下載用餐日 ${AD.date} 的最新訂單，列印後讓同事核對餐點及份數，整筆領齊再打勾。訂單有異動請重新下載；紙本勾選不會更新「已訂／已收」。</p><div class="tw"><table><tr><th>姓名</th><th>餐點</th><th>金額</th><th>備註</th><th>已訂</th><th>已收</th><th></th></tr>
   ${o.map(x=>`<tr><td><b>${esc(x.employee)}</b></td><td>${x.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td class="num">${money(x.total)}</td><td class="muted">${esc(x.memo)}</td>
   <td><input type="checkbox" ${x.ordered?'checked':''} onchange="flag('${x.id}','ordered',this.checked)"></td><td><input type="checkbox" ${x.paid?'checked':''} onchange="flag('${x.id}','paid',this.checked)"></td><td><button class="d" onclick="delO('${x.id}')">刪除</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="text-align:center">這天還沒有人訂餐</td></tr>'}</table></div></div>
   <div class="card"><h3>未訂餐（${miss.length} 人）</h3>${miss.map(e=>`<span class="chip">${esc(e.name)}</span>`).join('')||'<p class="muted">全員已訂餐 🎉</p>'}</div>`;
 }
 async function setDay(id){if(id===C.defaultRest)delete C.schedule[AD.date];else C.schedule[AD.date]=id;await call('adminSaveCfg',TOK,C);loadAdmin(AD.date)}
+let PICKUP_BUSY=false;
+async function downloadPickupPdf(){
+  if(PICKUP_BUSY||!AD||!AD.orders.length)return;
+  const date=AD.date,token=TOK;PICKUP_BUSY=true;
+  const button=$('.pickup-pdf');if(button){button.disabled=true;button.textContent='PDF 產生中…'}
+  try{
+    const r=await quiet('adminPickupPdf',token,date);
+    if(TOK!==token)return;
+    if(!r||r.date!==date||r.mimeType!=='application/pdf'||typeof r.base64!=='string')throw new Error('PDF 回應格式不正確，請確認後端已完整更新並部署新版本');
+    const bytes=Uint8Array.from(atob(r.base64),c=>c.charCodeAt(0));
+    if(String.fromCharCode(...bytes.slice(0,5))!=='%PDF-')throw new Error('下載內容不是有效 PDF，請重新下載');
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=document.createElement('a');
+    a.href=url;a.download='領餐確認表_'+date+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast('已下載 '+date+' 領餐確認表，請核對日期後列印');
+  }catch(e){alert(e.message||e)}finally{
+    PICKUP_BUSY=false;const b=$('.pickup-pdf');if(b){b.disabled=!AD||!AD.orders.length;b.textContent='📄 下載領餐確認表 PDF'}
+  }
+}
 async function flag(id,f,v){const o=AD.orders.find(x=>x.id===id);o[f]=v;await call('adminFlag',TOK,id,f,v);renderAdmin()}
 async function delO(id){if(confirm('確定刪除這筆訂單？')){await call('adminDel',TOK,id);loadAdmin()}}
 /* ===== 管理菜單供應日期與每週特餐 ===== */
@@ -596,11 +672,11 @@ function aMenu(){
   <div class="acts" style="align-self:end;margin:0"><button onclick="addR()">＋ 新增餐廳</button><button class="d" onclick="delR()">刪除</button></div></div>
   <div class="row" style="margin-top:10px"><div><label>名稱</label><input value="${esc(r.name)}" oninput="rest(RID).name=this.value"></div><div><label>電話</label><input value="${esc(r.phone)}" oninput="rest(RID).phone=this.value"></div></div>
   <label style="margin-top:10px">營業資訊</label><input value="${esc(r.note)}" oninput="rest(RID).note=this.value"></div>
-  ${weeklySpecialHtml(r)}<div class="card"><h3>菜單品項</h3><p class="muted">「每日特餐」只是標籤；請另選指定日期，才會限制供應。過期特餐可保留，不會在其他日期顯示。</p>${r.menu.map((m,i)=>`<section class="menu-edit-item"><div class="ed"><input aria-label="品項${i+1}名稱" value="${esc(m.name)}" placeholder="品名" oninput="rest(RID).menu[${i}].name=this.value"><input aria-label="品項${i+1}價格" type="number" value="${m.price}" oninput="rest(RID).menu[${i}].price=+this.value||0"><input value="${esc(m.tag)}" placeholder="標籤，如：每日特餐" oninput="rest(RID).menu[${i}].tag=this.value"><button class="d" onclick="rest(RID).menu.splice(${i},1);renderAdmin()">刪除</button></div>${menuDateEditor(m,i)}</section>`).join('')}
+  ${weeklySpecialHtml(r)}<div class="card"><h3>菜單品項</h3><p class="muted">「每日特餐」只是標籤；請另選指定日期，才會限制供應。過期特餐可保留，不會在其他日期顯示。</p>${r.menu.map((m,i)=>`<section class="menu-edit-item"><div class="ed"><input aria-label="品項${i+1}名稱" value="${esc(m.name)}" placeholder="品名" oninput="rest(RID).menu[${i}].name=this.value"><input aria-label="品項${i+1}價格" type="number" value="${m.price}" oninput="rest(RID).menu[${i}].price=+this.value||0"><input value="${esc(m.tag)}" placeholder="標籤，如：每日特餐" oninput="rest(RID).menu[${i}].tag=this.value"><button class="d" onclick="rest(RID).menu.splice(${i},1);renderAdmin()">刪除</button></div>${menuDateEditor(m,i)}${menuChoiceEditor(m,i)}</section>`).join('')}
   <div class="acts"><button onclick="rest(RID).menu.push({name:'新餐點',price:100,tag:'',saleMode:'disabled',saleDates:[]});renderAdmin()">＋ 新增品項</button><button onclick="$('#mf').click()">📷 圖片／PDF 匯入</button><input id="mf" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,application/pdf" hidden onchange="importMenu(this)"></div>
   <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">📋 貼上文字匯入（一行一項：品名 價格）</summary><textarea id="mp" rows="6" placeholder="滷肉便當 80&#10;三杯雞腿飯,110,招牌"></textarea><div class="acts"><button class="p" onclick="pasteMenu()">匯入到上方菜單</button></div></details></div>`;
 }
-function mergeMenu(list){const R=rest(RID);let add=0,upd=0;list.forEach(x=>{const e=R.menu.find(m=>m.name===x.name&&(x.saleMode==='dates'?m.saleMode==='dates'&&JSON.stringify(m.saleDates||[])===JSON.stringify(x.saleDates||[]):m.saleMode!=='dates'));if(e){e.price=x.price;if(x.tag)e.tag=x.tag;if(x.saleMode){e.saleMode=x.saleMode;e.saleDates=x.saleDates||[]}upd++}else{R.menu.push({name:x.name,price:x.price,tag:x.tag||'',saleMode:x.saleMode||(String(x.tag||'').includes('特餐')?'disabled':'always'),saleDates:x.saleDates||[]});add++}});return[add,upd]}
+function mergeMenu(list){const R=rest(RID);let add=0,upd=0;list.forEach(x=>{const e=R.menu.find(m=>m.name===x.name&&(x.saleMode==='dates'?m.saleMode==='dates'&&JSON.stringify(m.saleDates||[])===JSON.stringify(x.saleDates||[]):m.saleMode!=='dates'));if(e){e.price=x.price;if(x.tag)e.tag=x.tag;if(x.saleMode){e.saleMode=x.saleMode;e.saleDates=x.saleDates||[]}if(x.choice){e.choice=x.choice;e.choiceConfirmed=false;e.choiceIssue=!!x.choiceIssue}else if(x.choiceIssue||x.choiceScanned&&e.choice){e.choiceConfirmed=false;e.choiceIssue=true}upd++}else{R.menu.push({name:x.name,price:x.price,tag:x.tag||'',saleMode:x.saleMode||(String(x.tag||'').includes('特餐')?'disabled':'always'),saleDates:x.saleDates||[],choice:x.choice||null,choiceConfirmed:false,choiceIssue:!!x.choiceIssue});add++}});return[add,upd]}
 function parseMenuText(t){
   const out=[];let skip=0;
   t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;let n,p,g='';const a=l.split(/[\t,，|]/).map(s=>s.trim());
@@ -625,7 +701,7 @@ async function importMenu(inp){
   }catch(e){return alert('讀取檔案失敗')}
   let r;try{r=await call('adminImportMenu',TOK,b64,mime)}catch(e){return}
   const R=rest(RID),[a,u]=mergeMenu(r.items);if(r.phone&&!R.phone)R.phone=r.phone;if(r.note&&!R.note)R.note=r.note;
-  renderAdmin();alert(`辨識完成：新增 ${a} 項、更新 ${u} 項價格。\n請逐項檢查品名、價格與供應日期（辨識可能有誤，日期不明的特餐會暫停），確認後按「💾 儲存」。`);
+  renderAdmin();alert(`辨識完成：新增 ${a} 項、更新 ${u} 項價格。\n請逐項檢查品名、價格、供應日期與自選規則（辨識可能有誤，日期不明的特餐會暫停），確認後按「💾 儲存」。`);
 }
 function addR(){const n=prompt('新餐廳名稱');if(!n)return;const r={id:'r'+Date.now().toString(36),name:n,phone:'',note:'',times:[],menu:[]};C.restaurants.push(r);RID=r.id;renderAdmin()}
 function delR(){if(C.restaurants.length<2)return alert('至少保留一家餐廳');if(!confirm('刪除此餐廳及菜單？'))return;const id=RID;C.restaurants=C.restaurants.filter(r=>r.id!==id);if(C.defaultRest===id)C.defaultRest=C.restaurants[0].id;Object.keys(C.schedule).forEach(d=>{if(C.schedule[d]===id)delete C.schedule[d]});RID=C.restaurants[0].id;renderAdmin()}
@@ -680,6 +756,7 @@ function aSet(){
   <p class="muted">推播提醒由 Cloudflare Worker 每 5 分鐘檢查一次，只通知還沒訂餐的同事；週末與休息日不通知。提醒時間必須早於截止時間。</p></div>`;
 }
 async function saveC(){
+  if(C.restaurants.some(r=>r.menu.some(m=>m.choice))&&(!AD.capabilities||AD.capabilities.menuChoices!==1))return alert('目前後端尚未支援自選餐點，請先完整更新 Apps Script 並部署新版本。');
   C.employees=C.employees.filter(e=>e.name.trim());
   C.holidays=C.holidays||[];C.settings.lead=Math.max(0,Math.min(3,+C.settings.lead||0));
   const tm=s=>/^\d{2}:\d{2}$/.test(s||''),mn=s=>+s.slice(0,2)*60+ +s.slice(3);
